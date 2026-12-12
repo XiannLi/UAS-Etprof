@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detektif Hoaks dan Phishing</title>
+<meta name="claude:search" content="Game edukasi berbasis cerita untuk mengenali hoaks, phishing, dan pesan penipuan. Pemain menandai bagian mencurigakan di pesan chat, email, dan berita fiktif, menilai asli atau palsu, lalu memecahkan teka-teki. Ada efek suara, tiga level, tampilan biru keabuan gelap.">
+<style>
+:root{--bg:#17212B;--kartu:#243447;--k2:#2C3E50;--garis:#4A5D70;--teks:#F2F5F5;--redup:#AAB7B8;--c4:#85929E;--aksen:#F2B84B;--diatas:#1B2733;--ok:#5FCFA8;--no:#F27F73;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--teks);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 20% 15%,#2C3E5099,transparent 45%),radial-gradient(circle at 85% 85%,#5D6D7E55,transparent 50%);animation:geser 14s ease-in-out infinite alternate}
+@keyframes geser{to{transform:scale(1.25) translate(-3%,2%)}}
+#layar{max-width:600px;margin:0 auto;padding:56px 16px 48px}
+#layar.masuk{animation:none}
+.st{animation:muncul .45s both}
+@keyframes napas{50%{box-shadow:0 0 0 7px #F2B84B33}}
+.nafas{animation:napas 2.4s infinite}.nafas.st{animation:muncul .45s both,napas 2.4s 1s infinite}
+.skor{font-size:34px;font-weight:800;color:var(--aksen);margin:4px 0 10px;animation:pop .5s}
+.lencana{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lcn{background:var(--k2);border:1px solid var(--garis);border-radius:99px;padding:2px 10px;font-size:13px;animation:pop .4s}
+@keyframes masuk{from{opacity:0;transform:translateY(10px)}}
+h1,h2,h3{line-height:1.2;margin:0 0 8px}h1{font-size:26px}h2{font-size:21px}h3{font-size:15px;color:var(--aksen)}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere;animation:muncul .4s both}
+.redup{color:var(--redup);font-size:14px}
+.bar{height:8px;background:var(--k2);border-radius:4px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--aksen),#F7D58A);transition:width .5s}
+button{display:block;width:100%;margin:8px 0;padding:13px;border-radius:12px;border:0;background:var(--aksen);color:var(--diatas);font:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #B9852B;transition:transform .12s,box-shadow .12s,filter .15s}
+button:hover{filter:brightness(1.08);transform:translateY(-2px)}button:active{transform:translateY(2px);box-shadow:0 1px 0 #B9852B}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--teks);outline-offset:2px}
+button.pilihan{background:var(--k2);color:var(--teks);text-align:left;font-weight:400;border:1px solid var(--garis);box-shadow:none}
+button.pilihan:hover{background:#34495E;border-color:var(--aksen)}
+button.pilihan small{display:block;color:var(--redup);font-size:13px}
+.kartu button.bagian{background:var(--k2);color:var(--teks);text-align:left;font-weight:400;border:1px dashed var(--c4);box-shadow:none;animation:muncul .4s both}
+.kartu button.bagian.ditandai{background:var(--aksen);color:var(--diatas);border:2px solid var(--teks);font-weight:700;animation:pop .3s}
+button.bagian.ditandai::after{content:" ✓"}
+@keyframes muncul{from{opacity:0;transform:translateY(12px) scale(.97)}}
+@keyframes pop{40%{transform:scale(1.04);box-shadow:0 0 0 6px #F2B84B55}}
+textarea{width:100%;box-sizing:border-box;min-height:190px;font:inherit;background:var(--bg);color:var(--teks);border:1px solid var(--garis);border-radius:8px;padding:10px}
+input{width:100%;box-sizing:border-box;font:inherit;background:var(--bg);color:var(--teks);border:1px solid var(--garis);border-radius:10px;padding:12px;margin:6px 0}input:focus-visible{outline:3px solid var(--teks);outline-offset:2px}
+.bilah{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--redup);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--garis)}
+.tipe-chat{background:#1B2733}
+.tipe-chat button.bagian{width:fit-content;max-width:88%;border:0;background:#34495E;border-radius:16px 16px 16px 4px;padding:9px 13px}
+.tipe-chat button.bagian.ditandai{border:2px solid var(--teks)}
+.tipe-email button.bagian{border:0;border-left:4px solid var(--aksen);border-radius:4px 10px 10px 4px;padding:9px 12px}
+.tipe-email button.bagian.ditandai{border-left:4px solid var(--teks)}
+.tipe-berita{font-family:Georgia,"Times New Roman",serif}
+.tipe-berita button.bagian{background:transparent;border:0;border-bottom:1px dashed var(--c4);border-radius:0;padding:9px 2px}
+.tipe-berita button.bagian:first-of-type{font-size:19px;font-weight:700}
+.tipe-berita button.bagian.ditandai{border:0;border-radius:6px;padding:9px 8px}
+.langkah{display:flex;gap:10px;align-items:center;margin:10px 0;font-weight:600}
+.langkah>span:first-child{flex:none;width:26px;height:26px;border-radius:50%;background:var(--aksen);color:var(--diatas);display:grid;place-items:center;font-size:14px}
+.langkah .cat{background:none;color:var(--aksen);width:auto;height:auto;font-size:13px;font-weight:400}
+.demo{background:#1B2733;border-radius:12px;padding:12px;margin:8px 0}
+.gel{display:inline-block;background:#34495E;border-radius:16px 16px 16px 4px;padding:9px 13px;animation:demo 3.6s infinite}
+.cek{opacity:0;font-style:normal;animation:cekk 3.6s infinite}
+@keyframes demo{0%,40%{background:#34495E;color:var(--teks)}50%,90%{background:var(--aksen);color:var(--diatas);box-shadow:0 0 0 6px #F2B84B55}100%{background:#34495E}}
+@keyframes cekk{0%,45%{opacity:0}55%,90%{opacity:1}100%{opacity:0}}
+details.kartu summary{cursor:pointer;font-weight:600;color:var(--aksen)}
+.istilah{padding-left:18px;margin:8px 0}.istilah li{margin:6px 0}
+.cap{display:inline-block;border:3px solid var(--teks);border-radius:8px;padding:2px 14px;font-weight:800;letter-spacing:2px;transform:rotate(-4deg);margin-bottom:12px;animation:cap .4s cubic-bezier(.2,1.6,.4,1)}
+.cap.ok{background:var(--ok);color:var(--diatas);border-color:var(--ok)}
+.cap.no{border:3px dashed var(--no);color:var(--no);animation:cap .4s cubic-bezier(.2,1.6,.4,1),getar .4s .4s}
+@keyframes cap{from{transform:scale(2.2) rotate(-12deg);opacity:0}to{transform:scale(1) rotate(-4deg);opacity:1}}
+@keyframes getar{25%{margin-left:-6px}75%{margin-left:6px}}
+.baris{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--garis);animation:muncul .4s both}
+.baris b{color:var(--aksen)}.baris.total{font-size:18px;border:0}
+.ulas{display:flex;gap:10px;padding:8px 10px;margin:6px 0;border-radius:10px;background:var(--k2);border-left:4px solid var(--c4);animation:muncul .4s both}
+.ulas .ik{flex:none;font-weight:800;width:20px}
+.ulas.ok{border-left-color:var(--ok)}.ulas.ok .ik{color:var(--ok)}
+.ulas.lewat{border-left-color:var(--aksen)}.ulas.lewat .ik{color:var(--aksen)}
+.ulas.salah{border-left-color:var(--no)}.ulas.salah .ik{color:var(--no)}
+.lup{width:64px;height:64px;margin-bottom:8px;animation:goyang 2.4s ease-in-out infinite}
+@keyframes goyang{50%{transform:rotate(-10deg) translateX(4px)}}
+#suara{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:12px;width:42px;height:42px;padding:0;margin:0;border-radius:50%;display:grid;place-items:center;z-index:20;background:var(--k2);color:var(--teks);border:1px solid var(--garis);box-shadow:none}
+html{-webkit-text-size-adjust:100%}
+button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+@media (hover:none){button:hover{transform:none;filter:none}button.pilihan:hover{background:var(--k2);border-color:var(--garis)}}
+@media (max-width:420px){h1{font-size:23px}.kartu{padding:14px}#layar{padding-left:12px;padding-right:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button id="suara" onclick="ubahSuara()" aria-pressed="true" aria-label="Suara" title="Suara"></button>
+<main id="layar"><div class="kartu"><h3>Memuat game…</h3>
+<p>Kalau layar ini tidak berubah, game belum bisa berjalan di tampilan ini. Buka tautan game lewat Safari atau Chrome di HP.</p>
+<noscript><p><b>JavaScript dimatikan.</b> Aktifkan JavaScript atau buka lewat Safari atau Chrome.</p></noscript></div></main>
+
+<script>
+window.addEventListener("error", e => {
+  if (document.getElementById("galat")) return;
+  const d = document.createElement("div"); d.id = "galat";
+  d.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99;background:#F27F73;color:#17212B;padding:8px 12px;font:13px system-ui";
+  d.textContent = "Kesalahan: " + (e.message || "tidak diketahui") + " (baris " + e.lineno + ")";
+  document.body.appendChild(d);
+});
+// ===================== 1. CERITA DAN KASUS (semua fiktif) =====================
+// Tiap bagian pesan: ["teks"] atau ["teks", "alasan kenapa mencurigakan"]
+// jawaban: "Asli", "Hoaks", "Phishing", atau "Belum Bisa Dipastikan"
+// lanjut : "bagikan" (Mode Bagikan atau Tidak?) atau "data" (Simulasi Data Pribadi)
+// cerita : alur sebelum kasus. jejak: temuan yang menyambung ke kasus berikutnya
+// tekaTeki: [pertanyaan, [pilihan], nomor pilihan yang benar (mulai dari 0)]
+const CERITA = {
+  "Pemula": {
+    judul: "Beasiswa Kilat",
+    pembuka: "Kamu anggota baru Klub Detektif Digital di Kampus Jaya (alamat resmi: kampusjaya.example). Temanmu, Dina, datang dengan panik: grup angkatan ramai soal 'beasiswa kilat'. Inspektur Sari, pembinamu, memberimu kasus pertama.",
+    kasus: [
+      { cerita: "Dina menunjukkan pesan yang membuat grup angkatan heboh.",
+        jenis: "Pesan Berantai WhatsApp",
+        bagian: [
+          ["Diteruskan berkali-kali", "Asal pesan tidak diketahui."],
+          ["Beasiswa Kilat Rp5 juta untuk SEMUA mahasiswa!", "Janji hadiah besar untuk semua orang, terlalu bagus untuk jadi nyata."],
+          ["Kata kakak tingkatnya teman saya.", "Sumber tidak bisa dicek."],
+          ["SEBARKAN ke 10 grup sekarang!", "Desakan untuk menyebarkan."] ],
+        jawaban: "Hoaks", lanjut: "bagikan",
+        alasan: "Tidak ada sumber resmi, hanya ajakan menyebarkan.",
+        verifikasi: "Cek situs kampus atau bagian kemahasiswaan.",
+        jejak: "Pesan ini ditandatangani 'SB'. Siapa dia?" },
+      { cerita: "Tak lama kemudian, Dina menerima email dari pengirim yang juga menyebut Beasiswa Kilat.",
+        jenis: "Email",
+        bagian: [
+          ["Dari: beasiswa@kampusjaya-bantuan.example", "Bukan alamat resmi kampus."],
+          ["Perihal: Beasiswa Kilat, tertanda SB"],
+          ["Masukkan password akun kampusmu.", "Meminta kata sandi."],
+          ["Hanya sampai 1 jam lagi!", "Tekanan waktu."] ],
+        jawaban: "Phishing", lanjut: "data",
+        alasan: "Email ini dibuat untuk mengambil kata sandi.",
+        verifikasi: "Ketik sendiri alamat portal resmi kampus.",
+        jejak: "'SB' muncul lagi. Julukannya di klub: Si Bayang, akun tanpa identitas." },
+      { cerita: "Kamu membuka kotak masuk klub. Ada email dari bagian kemahasiswaan.",
+        jenis: "Email",
+        bagian: [
+          ["Dari: kemahasiswaan@kampusjaya.example"],
+          ["Kampus tidak memiliki program Beasiswa Kilat."],
+          ["Jangan berikan password kepada siapa pun."],
+          ["Pertanyaan bisa disampaikan ke loket kemahasiswaan."] ],
+        jawaban: "Asli", lanjut: "bagikan",
+        alasan: "Alamat resmi, tidak meminta data, dan bisa ditanyakan langsung.",
+        verifikasi: "Datang ke loket atau lihat situs resmi.",
+        jejak: "Program itu memang tidak ada. Si Bayang mengarangnya." },
+      { cerita: "Ponsel Dina berbunyi. Si Bayang mencoba cara lain.",
+        jenis: "SMS",
+        bagian: [
+          ["Dari: nomor tidak dikenal (08XX-XXXX-0000)", "Pengirim tidak dikenal."],
+          ["Kamu menang undian beasiswa!", "Dina tidak pernah ikut undian."],
+          ["Balas dengan kode OTP-mu.", "OTP tidak boleh diberikan."],
+          ["Tertanda: SB"] ],
+        jawaban: "Phishing", lanjut: "data",
+        alasan: "OTP adalah kunci akun. Layanan resmi tidak memintanya.",
+        verifikasi: "Jangan balas. Cek akun lewat aplikasi resmi.",
+        jejak: "Tiga pesan SB selalu menjanjikan uang." },
+      { cerita: "Sore harinya, sebuah blog ikut menulis soal beasiswa itu.",
+        jenis: "Berita",
+        bagian: [
+          ["KAMPUS JAYA BAGI-BAGI UANG!!!", "Judul heboh."],
+          ["Tanpa nama penulis dan tanggal", "Tidak ada penanggung jawab."],
+          ["Netizen bilang ini benar.", "Netizen bukan sumber."],
+          ["Sumber: blog beasiswa-sb.example", "Situs tidak dikenal."] ],
+        jawaban: "Hoaks", lanjut: "bagikan",
+        alasan: "Bertentangan dengan pengumuman resmi dan tidak punya sumber.",
+        verifikasi: "Bandingkan dengan situs resmi kampus.",
+        jejak: "Blog ini dibuat agar pesan Si Bayang tampak benar." }
+    ],
+    tekaTeki: [
+      ["Teka-teki akhir: apa pola Si Bayang?",
+       ["Memberi info jadwal kuliah", "Menjanjikan uang, mendesak, lalu meminta data atau minta disebarkan", "Hanya mengirim pesan di malam hari"], 1]
+    ],
+    endingBaik: "Kamu menjelaskan pola Si Bayang di grup dengan sopan. Dina tidak kehilangan akunnya, teman-teman berhenti meneruskan pesan, dan Inspektur Sari melantikmu sebagai detektif. Namun sebelum menghilang, Si Bayang meninggalkan pesan: 'Lain kali aku lebih pintar.' (Cerita berlanjut di level Detektif.)",
+    endingBuruk: "Pola Si Bayang belum sepenuhnya terbongkar dan sebagian teman masih percaya. Dina tidak disalahkan, karena siapa pun bisa terkecoh. Inspektur Sari mengajakmu memeriksa ulang jejaknya."
+  },
+  "Detektif": {
+    judul: "Umpan Baru",
+    pembuka: "Dua minggu setelah kasus beasiswa, kamu resmi menjadi detektif klub. Si Bayang tidak lagi hanya menjual hadiah. Ia mengincar hal yang sedang dicari mahasiswa. Sinta, teman sekelasmu, butuh tempat magang dan kos baru.",
+    kasus: [
+      { cerita: "Sinta menunjukkan email lowongan yang baru masuk.",
+        jenis: "Email",
+        bagian: [
+          ["Dari: hrd@magang-jaya-karier.example", "Alamat tidak dikenal dan tidak bisa dipastikan milik perusahaan."],
+          ["Lowongan magang admin, tanpa wawancara.", "Terlalu mudah untuk dipercaya."],
+          ["Kirim foto KTP dan buku rekening untuk mendaftar.", "Data berlebihan untuk sekadar mendaftar."],
+          ["Kuota tinggal 3 orang."] ],
+        jawaban: "Phishing", lanjut: "data",
+        alasan: "Lowongan ini dipakai untuk mengumpulkan data identitas.",
+        verifikasi: "Cek lowongan di situs resmi perusahaan atau pusat karier kampus.",
+        jejak: "Di bawah email ada inisial kecil: SB." },
+      { cerita: "Di grup kelas, beredar kabar yang membuat pencari magang panik.",
+        jenis: "Pesan Berantai",
+        bagian: [
+          ["Diteruskan berkali-kali", "Asal pesan tidak diketahui."],
+          ["Pusat karier kampus katanya ditutup selamanya.", "Klaim besar tanpa bukti."],
+          ["Daftar magang sekarang hanya lewat akun SB.", "Mengarahkan ke satu pihak tak dikenal."],
+          ["Tolong sebarkan ya."] ],
+        jawaban: "Hoaks", lanjut: "bagikan",
+        alasan: "Tidak ada pengumuman resmi, dan pesannya menguntungkan akun tak dikenal.",
+        verifikasi: "Tanyakan langsung ke pusat karier kampus.",
+        jejak: "Si Bayang ingin korban menjauhi sumber resmi." },
+      { cerita: "Kamu memeriksa email dari pusat karier.",
+        jenis: "Email",
+        bagian: [
+          ["Dari: karier@kampusjaya.example"],
+          ["Pusat karier tetap buka Senin sampai Jumat."],
+          ["Pendaftaran magang tidak dipungut biaya."],
+          ["Silakan datang langsung jika ragu."] ],
+        jawaban: "Asli", lanjut: "bagikan",
+        alasan: "Alamat resmi, tidak meminta apa pun, dan bisa dicek langsung.",
+        verifikasi: "Datang ke pusat karier atau lihat situs resmi.",
+        jejak: "Kabar penutupan itu terbantah." },
+      { cerita: "Sinta juga sedang mencari kos. Sebuah akun menghubunginya.",
+        jenis: "Pesan Media Sosial",
+        bagian: [
+          ["DM dari: @kos.murah_contoh", "Akun tidak jelas pemiliknya."],
+          ["Kamar dekat kampus, harga sangat murah.", "Harga tidak wajar bisa jadi umpan."],
+          ["Transfer uang muka dulu, survei belakangan.", "Meminta uang sebelum kamar dilihat."],
+          ["Banyak yang antre, putuskan hari ini.", "Tekanan waktu."] ],
+        jawaban: "Phishing", lanjut: "data",
+        alasan: "Korban didesak membayar sebelum bisa memeriksa.",
+        verifikasi: "Survei langsung dan temui pemiliknya sebelum membayar.",
+        jejak: "Pola desakannya sama dengan kasus beasiswa." },
+      { cerita: "Terakhir, seorang teman mengirim kabar kepadamu.",
+        jenis: "Chat WhatsApp",
+        bagian: [
+          ["Dari: Bimo, teman sekelas"],
+          ["Aku dengar data akun mahasiswa bocor."],
+          ["Aku belum lihat buktinya."],
+          ["Mungkin ada yang tahu lebih jelas?"] ],
+        jawaban: "Belum Bisa Dipastikan", lanjut: "bagikan",
+        alasan: "Belum ada bukti yang membenarkan atau membantah.",
+        verifikasi: "Tanya Unit TIK dan tunggu pengumuman resmi.",
+        jejak: "Tidak semua kabar buatan Si Bayang. Tunggu bukti sebelum menyimpulkan." }
+    ],
+    tekaTeki: [
+      ["Teka-teki akhir: apa yang berubah dari cara Si Bayang?",
+       ["Ia berhenti meminta data", "Ia hanya mengirim pesan lewat email resmi", "Ia memanfaatkan kebutuhan mahasiswa, seperti magang dan kos"], 2]
+    ],
+    endingBaik: "Sinta tidak mengirim data maupun uang, dan pusat karier mengeluarkan peringatan setelah menerima laporanmu. Inspektur Sari memujimu. Namun Si Bayang belum berhenti. (Cerita berlanjut di level Kepala Detektif.)",
+    endingBuruk: "Sebagian umpan Si Bayang masih beredar. Sinta tidak perlu merasa malu, karena umpannya memang dibuat meyakinkan. Periksa ulang jejaknya dan coba lagi."
+  },
+  "Kepala Detektif": {
+    judul: "Si Bayang Kembali",
+    pembuka: "Sebulan setelah kasus magang dan kos, Si Bayang kembali. Kali ini tidak ada huruf kapital atau hadiah besar. Pesannya sopan, rapi, dan menyamar sebagai orang yang dipercaya. Tidak semua pesan buatannya, jadi jangan asal menuduh.",
+    kasus: [
+      { cerita: "Raka, ketua klub, sedang mencari magang. Ia menerima pesan yang sopan.",
+        jenis: "Pesan Media Sosial",
+        bagian: [
+          ["DM dari: @karier.studio_contoh2", "Angka tambahan, akun bisa jadi tiruan."],
+          ["Halo Kak, portofoliomu menarik."],
+          ["Ada biaya pelatihan yang nanti dikembalikan.", "Magang resmi tidak meminta uang di awal."],
+          ["Mohon konfirmasi hari ini agar kursi tidak dialihkan.", "Desakan yang dibungkus sopan."] ],
+        jawaban: "Phishing", lanjut: "data",
+        alasan: "Sopan bukan berarti aman. Permintaan uang dan desakan adalah tandanya.",
+        verifikasi: "Hubungi perusahaan lewat situs resminya.",
+        jejak: "Korban diminta percaya karena bahasanya ramah." },
+      { cerita: "Malamnya, Raka mendapat pesan tentang uang kos.",
+        jenis: "Chat WhatsApp",
+        bagian: [
+          ["Dari: nomor baru yang mengaku Ibu Kos"],
+          ["Nak Raka, ini nomor baru Ibu."],
+          ["Bulan ini uang kos ke rekening yang lain ya."],
+          ["Ibu sedang belum bisa ditelepon."] ],
+        jawaban: "Belum Bisa Dipastikan", lanjut: "bagikan",
+        alasan: "Bisa benar, bisa penyamaran. Bukti belum cukup.",
+        verifikasi: "Hubungi nomor lama atau temui langsung sebelum transfer.",
+        jejak: "Raka menemui Ibu Kos besok. Jangan menyimpulkan sebelum ada bukti." },
+      { cerita: "Akun kampusmu sendiri mengirim peringatan.",
+        jenis: "Email",
+        bagian: [
+          ["Dari: tik@kampusjaya.example"],
+          ["Ada percobaan login ke akun Anda."],
+          ["Jika bukan Anda, buka portal sendiri lalu ganti password."],
+          ["Email ini tidak berisi tautan."] ],
+        jawaban: "Asli", lanjut: "bagikan", pribadi: true,
+        alasan: "Alamat resmi, tidak ada tautan, dan tidak meminta data.",
+        verifikasi: "Ketik alamat portal sendiri lalu lihat riwayat login.",
+        jejak: "Ada yang mencoba masuk ke akunmu. Si Bayang tahu kamu menyelidikinya." },
+      { cerita: "Beberapa menit kemudian, 'Raka' mengirim chat kepadamu.",
+        jenis: "Chat WhatsApp",
+        bagian: [
+          ["Dari: 'Raka' dengan nomor yang tidak tersimpan", "Nomor berbeda dari kontak Raka."],
+          ["Eh, aku salah kirim kode ke nomormu."],
+          ["Tolong teruskan 6 angkanya ya.", "Itu kode OTP akunmu sendiri."],
+          ["Cepat ya, aku lagi di kelas.", "Memakai pertemanan untuk mendesak."] ],
+        jawaban: "Phishing", lanjut: "data",
+        alasan: "Penipu menyamar sebagai teman untuk mendapat kode OTP.",
+        verifikasi: "Telepon Raka lewat nomor yang sudah tersimpan.",
+        jejak: "Percobaan login lalu permintaan kode. Dua kejadian ini berhubungan." },
+      { cerita: "Grup angkatan membagikan tangkapan layar 'pengumuman bocoran'.",
+        jenis: "Foto Pengumuman di Grup",
+        bagian: [
+          ["PENGUMUMAN REKTORAT KAMPUS JAYA"],
+          ["Senin, 5 Desember 2026", "Tanggal itu jatuh pada hari Sabtu, bukan Senin."],
+          ["Semua akun kampus akan dihapus kecuali diverifikasi ulang.", "Klaim besar yang menakuti."],
+          ["Tautan verifikasi menyusul dari admin grup.", "Pengumuman resmi tidak lewat admin grup tanpa nama."] ],
+        jawaban: "Hoaks", lanjut: "bagikan",
+        alasan: "Tanggalnya tidak cocok dan tidak ada di saluran resmi.",
+        verifikasi: "Cek kalender dan situs resmi kampus.",
+        jejak: "Hoaks ini menyiapkan korban agar percaya pada pesan berikutnya." },
+      { cerita: "Benar saja, 'tautan verifikasi' itu datang lewat email.",
+        jenis: "Email",
+        bagian: [
+          ["Dari: tik@kampusjaya.example.cek-akun.example", "Bagian paling akhir adalah cek-akun.example, bukan domain kampus."],
+          ["Yth. Mahasiswa, mohon verifikasi akun Anda."],
+          ["Silakan masuk lewat halaman yang kami sediakan.", "Mengarahkan ke halaman login lain."],
+          ["Terima kasih atas kerja samanya."] ],
+        jawaban: "Phishing", lanjut: "data",
+        alasan: "Alamatnya hanya diawali nama kampus untuk mengecoh.",
+        verifikasi: "Jangan masuk dari email. Tanya Unit TIK.",
+        jejak: "Semua jejak sudah terkumpul. Saatnya menyimpulkan." }
+    ],
+    tekaTeki: [
+      ["Teka-teki 1: apa cara baru Si Bayang?",
+       ["Menyamar sebagai pihak yang dipercaya, lalu meminta uang, kode, atau login", "Selalu memakai huruf kapital dan hadiah besar", "Mengirim semua pesan dari alamat resmi kampus"], 0],
+      ["Teka-teki 2: laporan apa yang tepat untuk Unit TIK?",
+       ["Sebar nama orang yang dicurigai ke semua grup", "Kirim password agar akun bisa diperiksa", "Tangkapan layar pesan, dengan data pribadi ditutup"], 2]
+    ],
+    endingBaik: "Laporanmu membuat Unit TIK memblokir halaman palsu dan mengumumkan klarifikasi. Akunmu dan Raka aman. Si Bayang tidak pernah kamu tebak-tebak identitasnya: itu urusan pihak berwenang. Inspektur Sari mengangkatmu menjadi Kepala Detektif. Cerita Si Bayang tamat, tetapi kewaspadaan tidak.",
+    endingBuruk: "Halaman palsu masih aktif karena buktinya belum lengkap. Belum ada kata terlambat: ganti password, beri tahu Unit TIK, dan periksa ulang jejaknya."
+  }
+};
+
+// ===================== 2. VARIABEL =====================
+const layar = document.getElementById("layar");
+let tingkat, nomor, skor, ditandai, catatan, jawabanPemain, nomorTeka, jejak;
+
+// Menampilkan isi layar
+function tampil(html) {
+  layar.innerHTML = html;
+  [...layar.children].forEach((e, i) => { if (e.classList.contains("cap") || e.classList.contains("lup")) return; e.classList.add("st"); e.style.animationDelay = Math.min(i, 10) * 0.07 + "s"; });
+  clearTimeout(tampil.w);
+  tampil.w = setTimeout(() => layar.querySelectorAll("*").forEach(e => {
+    if (!e.classList.contains("cek") && getComputedStyle(e).opacity === "0") { e.style.animation = "none"; e.style.opacity = "1"; }
+  }), 2500);
+  window.scrollTo(0, 0);
+}
+
+// Skor dan lencana hanya disimpan di perangkat pemain
+function bacaSimpanan() {
+  try { return JSON.parse(localStorage.getItem("detektif")) || { poin: 0, lencana: [] }; }
+  catch (e) { return { poin: 0, lencana: [] }; }
+}
+function simpan(data) {
+  try { localStorage.setItem("detektif", JSON.stringify(data)); } catch (e) {}
+}
+function pangkat(poin) {
+  if (poin >= 300) return "Level 3: Kepala Detektif";
+  if (poin >= 150) return "Level 2: Detektif";
+  return "Level 1: Pemula";
+}
+
+// ===================== 3. JANJI DETEKTIF =====================
+function layarJanji() {
+  tampil(`
+    <svg class="lup" viewBox="0 0 64 64" fill="none" stroke="#AAB7B8" stroke-width="5" stroke-linecap="round" aria-hidden="true"><circle cx="27" cy="27" r="18"/><path d="M40 40 L58 58"/><path d="M19 27 h16 M27 19 v16" stroke="#85929E" stroke-width="3"/></svg>
+    <h1>Detektif Hoaks dan Phishing</h1>
+    <p>Latihan mengenali berita palsu, penipuan, dan pencurian data.</p>
+    <div class="kartu">
+      <label for="nama"><b>Siapa namamu, detektif?</b></label>
+      <input id="nama" maxlength="20" autocomplete="off" placeholder="Nama panggilan" value="${namaPemain === "Detektif" ? "" : esc(namaPemain)}" onkeydown="if(event.key==='Enter')simpanNama()">
+      <h3>Janji Detektif</h3>
+      <ul><li>Mengecek sebelum menyebarkan.</li><li>Melindungi data pribadi.</li><li>Mengoreksi orang lain dengan sopan.</li></ul>
+      <button class="nafas" onclick="simpanNama()">Saya berjanji, mulai</button>
+    </div>
+    <p class="redup">Tanpa login. Nama hanya disimpan di perangkatmu. Semua kasus fiktif.</p>`);
+}
+
+// ===================== 4. PILIH LEVEL =====================
+function layarMenu() {
+  const data = bacaSimpanan();
+  let tombol = "";
+  for (const nama in CERITA) tombol += `<button onclick="mulai('${nama}')">Level ${nama}: ${CERITA[nama].judul}</button>`;
+  const lencana = data.lencana.length ? data.lencana.map(l => `<span class="lcn">${l}</span>`).join("") : '<span class="redup">Lencana: belum ada</span>';
+  tampil(`
+    <h2>Halo, ${esc(namaPemain)}!</h2>
+    <p>Pilih level untuk mulai menyelidiki.</p>
+    ${tombol}
+    <button class="pilihan ${data.poin === 0 ? "nafas" : ""}" onclick="layarCara()">Cara bermain dan istilah</button>
+    <div class="kartu"><b>${pangkat(data.poin)}</b> · ${data.poin} poin<div class="lencana">${lencana}</div></div>`);
+}
+
+function mulai(nama) {
+  tingkat = nama;
+  nomor = 0;
+  skor = 0;
+  catatan = { benar: 0, petunjukTerlewat: 0, salahSebar: 0, bocorData: 0, raguTepat: 0, tekaBenar: 0 };
+  nomorTeka = 0;
+  jejak = [];
+  tampil(`
+    <h2>${CERITA[nama].judul}</h2>
+    <div class="kartu"><p>${CERITA[nama].pembuka}</p></div>
+    <button onclick="layarKasus()">Mulai menyelidiki</button>`);
+}
+
+// ===================== 5. KASUS DAN TANDAI PETUNJUK =====================
+function layarKasus() {
+  const c = CERITA[tingkat], k = c.kasus[nomor], tot = c.kasus.length;
+  ditandai = [];
+  const jumlah = k.bagian.filter(b => b[1]).length;
+  const bantuan = tingkat === "Kepala Detektif" ? "Tanpa bantuan. Bisa jadi tidak ada yang janggal."
+    : tingkat === "Detektif" ? "Arahan: periksa pengirim, tautan, desakan waktu, dan permintaan data."
+    : jumlah ? `Bantuan: ada ${jumlah} bagian mencurigakan.` : "Bantuan: bisa jadi tidak ada yang janggal.";
+  const bagian = k.bagian.map((b, i) => `<button class="bagian" style="animation-delay:${.3 + i * .15}s" aria-pressed="false" onclick="tandai(this, ${i})">${b[0]}</button>`).join("");
+  const info = { "Asli": "benar dan resmi", "Hoaks": "kabar palsu, jangan disebar", "Phishing": "jebakan minta data atau uang", "Belum Bisa Dipastikan": "belum ada bukti, cek dulu" };
+  const pilihan = Object.keys(info).map(p => `<button class="pilihan" onclick="jawab('${p}')"><b>${p}</b><small>${info[p]}</small></button>`).join("");
+  tampil(`
+    <p class="redup">Level ${tingkat} · Bab ${nomor + 1} dari ${tot} · Skor ${skor}</p>
+    <div class="bar"><i style="width:${nomor / tot * 100}%"></i></div>
+    <p class="cerita">${k.cerita}</p>
+    <div class="langkah"><span>1</span><div>Ketuk bagian yang mencurigakan</div></div>
+    <div class="kartu tipe-${tipeKasus(k.jenis)}"><div class="bilah">${k.jenis}</div>${bagian}</div>
+    <p class="redup">${bantuan}</p>
+    <div class="langkah"><span>2</span><div>Pilih penilaianmu</div></div>
+    ${pilihan}
+    <details class="kartu"><summary>Bingung bedanya?</summary>${istilahHTML()}</details>`);
+}
+
+function tandai(tombol, i) {
+  const aktif = tombol.classList.toggle("ditandai");
+  tombol.setAttribute("aria-pressed", aktif);
+  if (aktif) ditandai.push(i);
+  else ditandai = ditandai.filter(x => x !== i);
+}
+
+// ===================== 6. KEPUTUSAN LANJUTAN =====================
+function jawab(pilihan) {
+  jawabanPemain = pilihan;
+  const k = CERITA[tingkat].kasus[nomor];
+
+  if (k.lanjut === "bagikan") {
+    tampil(`
+      <h2>Bagikan atau Tidak?</h2>
+      <p>Temanmu mungkin ingin tahu soal pesan ini. Apakah akan kamu teruskan?</p>
+      <button class="pilihan" onclick="putuskan('bagikan')">Teruskan</button>
+      <button class="pilihan" onclick="putuskan('tahan')">Tidak diteruskan dulu</button>`);
+  } else {
+    tampil(`
+      <h2>Simulasi Data Pribadi</h2>
+      <p>Pesan itu meminta tindakan darimu. Apa yang kamu berikan? Semua data di bawah hanya contoh.</p>
+      <button class="pilihan" onclick="putuskan('bocor')">Kata sandi: contoh123</button>
+      <button class="pilihan" onclick="putuskan('bocor')">Kode OTP: 000000</button>
+      <button class="pilihan" onclick="putuskan('bocor')">Foto KTP contoh dan rekening 0000-0000</button>
+      <button class="pilihan" onclick="putuskan('aman')">Tidak memberikan apa pun</button>`);
+  }
+}
+
+// ===================== 7. NILAI DAN PENJELASAN =====================
+function putuskan(aksi) {
+  const k = CERITA[tingkat].kasus[nomor];
+  const tepat = jawabanPemain === k.jawaban;
+  let pNilai = 0, pPetunjuk = 0, pAksi = 0, terlewat = 0;
+  if (tepat) { pNilai = 10; catatan.benar++; if (k.jawaban === "Belum Bisa Dipastikan") catatan.raguTepat++; }
+  else if (jawabanPemain === "Belum Bisa Dipastikan") pNilai = 3;
+  const ulasan = k.bagian.map((b, i) => {
+    const d = ditandai.includes(i);
+    if (b[1] && d) { pPetunjuk += 2; return ["ok", "Tepat kamu tandai", b]; }
+    if (b[1]) { terlewat++; return ["lewat", "Terlewat", b]; }
+    if (d) { pPetunjuk -= 1; return ["salah", "Kamu tandai, tapi tidak perlu", b]; }
+    return ["aman", "Tidak perlu ditandai", b];
+  });
+  pPetunjuk = Math.max(0, pPetunjuk);
+  catatan.petunjukTerlewat += terlewat;
+  let dampak, pilihanmu;
+  if (aksi === "bocor") {
+    catatan.bocorData++; pilihanmu = "memberikan data contoh";
+    dampak = "Jika ini nyata, datamu bisa dipakai orang lain untuk mengambil alih akunmu. Berhenti dan cek dulu.";
+  } else if (aksi === "aman") {
+    pAksi = 5; pilihanmu = "tidak memberikan apa pun"; dampak = "Datamu tetap aman.";
+  } else if (aksi === "bagikan") {
+    pilihanmu = "meneruskan pesan";
+    if (k.jawaban === "Asli" && !k.pribadi) { pAksi = 5; dampak = "Temanmu mendapat informasi yang bermanfaat."; }
+    else if (k.pribadi) dampak = "Pesan ini berisi info akunmu sendiri, jadi tidak perlu diteruskan.";
+    else { catatan.salahSebar++; dampak = "Pesan yang belum tentu benar ikut menyebar dan bisa merugikan orang lain."; }
+  } else {
+    pilihanmu = "tidak meneruskan dulu";
+    if (k.jawaban === "Asli" && !k.pribadi) { pAksi = 2; dampak = "Berhati-hati itu baik. Setelah dicek, info ini aman dibagikan."; }
+    else { pAksi = 5; dampak = "Kamu mencegah penyebaran yang tidak perlu."; }
+  }
+  const total = pNilai + pPetunjuk + pAksi;
+  skor += total; jejak.push(k.jejak);
+  const terakhir = nomor === CERITA[tingkat].kasus.length - 1;
+  const baris = (l, v) => `<div class="baris"><span>${l}</span><b>+${v}</b></div>`;
+  const ikon = { ok: "✓", lewat: "!", salah: "✗", aman: "•" };
+  tampil(`
+    <div class="cap ${tepat ? "ok" : "no"}">${tepat ? "TEPAT" : "BELUM TEPAT"}</div>
+    <h2>Jawabannya: ${k.jawaban}</h2>
+    ${tepat ? "" : `<p class="redup">Pilihanmu: ${jawabanPemain}</p>`}
+    <div class="skor">+<span id="pt">0</span> poin</div>
+    <details class="kartu"><summary>Rincian poin</summary>${baris("Penilaian", pNilai)}${baris("Petunjuk", pPetunjuk)}${baris("Tindakan", pAksi)}</details>
+    <div class="kartu"><h3>Alasan</h3><p>${k.alasan}</p></div>
+    <div class="kartu"><h3>Petunjuk di pesan</h3>
+      ${ulasan.map((u, i) => `<div class="ulas ${u[0]}" style="animation-delay:${i * .1}s"><span class="ik">${ikon[u[0]]}</span><div><b>${u[2][0]}</b><br><small>${u[1]}${u[2][1] ? ": " + u[2][1] : ""}</small></div></div>`).join("")}</div>
+    <div class="kartu"><h3>Tindakanmu</h3><p><b>Kamu ${pilihanmu}.</b> ${dampak}</p></div>
+    <div class="kartu"><h3>Cara mengeceknya</h3><p>${k.verifikasi}</p></div>
+    <div class="kartu"><h3>Jejak cerita</h3><p>${k.jejak}</p></div>
+    <button class="nafas" onclick="berikutnya()">${terakhir ? "Pecahkan teka-teki akhir" : "Lanjutkan cerita"}</button>`);
+  hitung("pt", total);
+}
+
+function berikutnya() {
+  nomor++;
+  if (nomor < CERITA[tingkat].kasus.length) layarKasus();
+  else layarTeka();
+}
+
+// ===================== 8. TEKA-TEKI AKHIR DAN ENDING =====================
+function layarTeka() {
+  const [tanya, pilihan] = CERITA[tingkat].tekaTeki[nomorTeka];
+  tampil(`
+    <h2>${tanya}</h2>
+    <div class="kartu"><h3>Buku catatan jejak</h3><ol>${jejak.map(j => `<li>${j}</li>`).join("")}</ol></div>
+    ${pilihan.map((p, i) => `<button class="pilihan" onclick="jawabTeka(${i})">${p}</button>`).join("")}`);
+}
+
+function jawabTeka(i) {
+  const [, pilihan, benar] = CERITA[tingkat].tekaTeki[nomorTeka];
+  if (i === benar) { skor += 10; catatan.tekaBenar++; }
+  nomorTeka++;
+  const masihAda = nomorTeka < CERITA[tingkat].tekaTeki.length;
+  tampil(`
+    <h2>${i === benar ? "Teka-teki terpecahkan" : "Belum tepat"}</h2>
+    <div class="kartu"><p>Jawaban yang benar: <b>${pilihan[benar]}</b></p></div>
+    <button onclick="${masihAda ? "layarTeka()" : "layarEnding()"}">${masihAda ? "Teka-teki berikutnya" : "Lihat ending"}</button>`);
+}
+
+// Ending baik: paling banyak 1 kasus salah, semua teka-teki benar, tidak membocorkan data
+function layarEnding() {
+  const c = CERITA[tingkat];
+  const berhasil = catatan.benar >= c.kasus.length - 1
+    && catatan.tekaBenar === c.tekaTeki.length
+    && catatan.bocorData === 0;
+  tampil(`
+    <h2>${berhasil ? "Ending: Kasus Terpecahkan" : "Ending: Kasus Belum Tuntas"}</h2>
+    <div class="kartu"><p>${berhasil ? c.endingBaik : c.endingBuruk}</p></div>
+    <button onclick="layarHasil()">Lihat hasil</button>`);
+}
+
+// ===================== 9. HASIL DAN KARTU BAGIKAN =====================
+function layarHasil() {
+  const total = CERITA[tingkat].kasus.length;
+  const data = bacaSimpanan();
+  data.poin += skor;
+
+  const baru = [];
+  if (catatan.salahSebar === 0) baru.push("Penyebar Bijak");
+  if (catatan.bocorData === 0) baru.push("Penjaga Data");
+  if (catatan.petunjukTerlewat === 0) baru.push("Mata Elang");
+  if (catatan.raguTepat > 0) baru.push("Jujur Saat Ragu");
+  if (catatan.benar === total) baru.push("Tepat Semua " + tingkat);
+  data.lencana = [...new Set([...data.lencana, ...baru])];
+  simpan(data);
+
+  const kebiasaan = [];
+  if (catatan.petunjukTerlewat > 0) kebiasaan.push("Periksa pengirim, tautan, desakan waktu, dan permintaan data.");
+  if (catatan.salahSebar > 0) kebiasaan.push("Cek sumber sebelum meneruskan pesan.");
+  if (catatan.bocorData > 0) kebiasaan.push("Jangan berikan kata sandi, OTP, atau KTP lewat pesan.");
+  if (catatan.benar < total) kebiasaan.push("Kalau ragu, tahan dulu dan verifikasi.");
+  if (kebiasaan.length === 0) kebiasaan.push("Pertahankan, dan tetap waspada karena modus penipuan terus berubah.");
+
+  tampil(`
+    <h2>Ronde selesai, ${esc(namaPemain)}</h2>
+    <div class="kartu">
+      <h1><span id="angka">0</span> poin</h1>
+      <p>Penilaian tepat: ${catatan.benar} dari ${total}<br>${pangkat(data.poin)}<br>
+      Lencana ronde ini: ${baru.join(", ") || "belum ada"}</p>
+    </div>
+    <div class="kartu"><h3>Kebiasaan untuk dilatih</h3><ul>${kebiasaan.map(x => `<li>${x}</li>`).join("")}</ul></div>
+
+    <div class="kartu"><h3>Kartu Versi Koreksi</h3>
+      <p class="redup">Kirim gambar ini ke teman atau grup yang menyebarkan informasi serupa.</p>
+      <img id="gbrKoreksi" alt="Kartu Versi Koreksi" style="width:100%;border-radius:12px;display:block;margin:8px 0">
+      <button onclick="salinGambar(this)">Salin gambar kartu</button></div>
+
+    <div class="kartu"><h3>Kartu Hasil dan Panduan Singkat</h3>
+      <textarea id="hasil" readonly>Hasil ${esc(namaPemain)} di Detektif Hoaks dan Phishing (${tingkat}): ${skor} poin, ${catatan.benar}/${total} tepat.
+Panduan singkat:
+1. Cek sumber dan tanggal.
+2. Periksa pengirim dan tautan.
+3. Jaga OTP, kata sandi, dan KTP.
+4. Ragu? Jangan teruskan dulu.</textarea>
+      <button onclick="salin('hasil', this)">Salin kartu hasil</button></div>
+
+    <button onclick="layarMenu()">Main lagi</button>`);
+}
+
+// Menyalin teks; jika ditolak browser, teks diblok agar bisa disalin manual
+function salin(id, tombol) {
+  const kotak = document.getElementById(id);
+  const manual = () => { kotak.select(); tombol.textContent = "Teks sudah diblok, salin manual"; };
+  if (!navigator.clipboard) return manual();
+  navigator.clipboard.writeText(kotak.value).then(() => tombol.textContent = "Tersalin", manual);
+}
+
+// ===================== SUARA, GETAR, EFEK =====================
+// Semua suara dibuat langsung oleh browser (Web Audio), tanpa file audio.
+let ctx = null, suaraAktif = true;
+try { suaraAktif = localStorage.getItem("detektif_suara") !== "off"; } catch (e) {}
+function audio() {
+  if (!suaraAktif) return null;
+  try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); return ctx; }
+  catch (e) { return null; }
+}
+function nada(f, d, tipe = "sine", mulai = 0, vol = 0.1, ke) {
+  const c = audio(); if (!c) return;
+  const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + mulai;
+  o.type = tipe; o.frequency.setValueAtTime(f, t0);
+  if (ke) o.frequency.exponentialRampToValueAtTime(ke, t0 + d);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+  o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + d + 0.02);
+}
+const BUNYI = {
+  klik: () => nada(520, .06, "triangle", 0, .07),
+  tandai: () => { nada(880, .07, "square", 0, .04); nada(1320, .09, "square", .06, .04); },
+  lepas: () => nada(440, .08, "triangle", 0, .05),
+  buka: () => nada(300, .4, "sine", 0, .08, 700),
+  benar: () => [523, 659, 784, 1047].forEach((f, i) => nada(f, .18, "triangle", .05 + i * .09, .1)),
+  salah: () => nada(220, .3, "sawtooth", .05, .07, 110),
+  ragu: () => { nada(440, .12, "sine", .05, .09); nada(392, .18, "sine", .17, .09); },
+  bocor: () => [0, .18, .36].forEach(s => { nada(880, .12, "square", .05 + s, .05); nada(660, .12, "square", .14 + s, .05); }),
+  baik: () => [392, 523, 659, 784, 1047, 1319].forEach((f, i) => nada(f, .3, "triangle", i * .11, .1)),
+  buruk: () => [330, 294, 262].forEach((f, i) => nada(f, .35, "sine", i * .2, .09))
+};
+function bunyi(n) { try { BUNYI[n](); } catch (e) {} }
+function getar(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
+function tombolSuara() {
+  const b = document.getElementById("suara");
+  const a = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/>';
+  b.innerHTML = a + (suaraAktif ? '<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>' : '<path d="M17 9l5 6M22 9l-5 6"/></svg>');
+  b.setAttribute("aria-pressed", suaraAktif); b.title = suaraAktif ? "Suara nyala" : "Suara mati";
+}
+function ubahSuara() {
+  suaraAktif = !suaraAktif;
+  try { localStorage.setItem("detektif_suara", suaraAktif ? "on" : "off"); } catch (e) {}
+  tombolSuara(); bunyi("klik");
+}
+function tipeKasus(j) { return /Email/.test(j) ? "email" : /Berita|Pengumuman/.test(j) ? "berita" : "chat"; }
+
+function konfeti(n = 90) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.createElement("canvas");
+  c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50";
+  c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+  const x = c.getContext("2d"), w = ["#AAB7B8", "#85929E", "#F2F5F5", "#5D6D7E"];
+  const p = Array.from({ length: n }, () => ({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .5, v: 2 + Math.random() * 3, s: 5 + Math.random() * 6, r: Math.random() * 6, c: w[Math.floor(Math.random() * 4)] }));
+  let t = 0;
+  (function f() {
+    x.clearRect(0, 0, c.width, c.height);
+    p.forEach(q => { q.y += q.v; q.r += .1; x.save(); x.translate(q.x, q.y); x.rotate(q.r); x.fillStyle = q.c; x.fillRect(-q.s / 2, -q.s / 2, q.s, q.s * .6); x.restore(); });
+    if (++t < 180) requestAnimationFrame(f); else c.remove();
+  })();
+}
+
+// Pasang suara ke fungsi permainan tanpa mengubah logika aslinya
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (b && b.id !== "suara" && !b.classList.contains("bagian")) bunyi("klik");
+});
+const _tandai = tandai;
+tandai = function (t, i) { _tandai(t, i); bunyi(t.classList.contains("ditandai") ? "tandai" : "lepas"); };
+const _mulai = mulai;
+mulai = function (n) { _mulai(n); bunyi("buka"); ketik(".kartu p"); };
+function ketik(sel) {
+  const e = document.querySelector(sel);
+  if (!e || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const t = e.textContent; let i = 0; e.textContent = "";
+  (function f() { e.textContent = t.slice(0, ++i); if (i < t.length) setTimeout(f, 12); })();
+}
+const _layarKasus = layarKasus;
+layarKasus = function () { _layarKasus(); ketik(".cerita"); };
+const _putuskan = putuskan;
+putuskan = function (a) {
+  const tepat = jawabanPemain === CERITA[tingkat].kasus[nomor].jawaban, ragu = jawabanPemain === "Belum Bisa Dipastikan";
+  _putuskan(a);
+  bunyi(a === "bocor" ? "bocor" : tepat ? "benar" : ragu ? "ragu" : "salah");
+  if (a === "bocor") getar([80, 60, 80]); else if (!tepat) getar(60);
+  if (tepat && a !== "bocor") konfeti(30);
+};
+const _jawabTeka = jawabTeka;
+jawabTeka = function (i) { const ok = i === CERITA[tingkat].tekaTeki[nomorTeka][2]; _jawabTeka(i); bunyi(ok ? "benar" : "salah"); };
+const _layarEnding = layarEnding;
+layarEnding = function () {
+  const c = CERITA[tingkat], ok = catatan.benar >= c.kasus.length - 1 && catatan.tekaBenar === c.tekaTeki.length && catatan.bocorData === 0;
+  _layarEnding(); bunyi(ok ? "baik" : "buruk"); if (ok) konfeti();
+};
+let namaPemain = "Detektif", kartuC;
+try { namaPemain = localStorage.getItem("detektif_nama") || "Detektif"; } catch (e) {}
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function simpanNama() {
+  namaPemain = (document.getElementById("nama").value || "").trim().slice(0, 20) || "Detektif";
+  try { localStorage.setItem("detektif_nama", namaPemain); } catch (e) {}
+  layarMenu();
+}
+// Kartu koreksi dalam bentuk gambar (canvas)
+function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+function bungkus(x, t, cx, y, max, lh) {
+  let l = "";
+  for (const w of t.split(" ")) { const u = l ? l + " " + w : w; if (x.measureText(u).width > max && l) { x.fillText(l, cx, y); y += lh; l = w; } else l = u; }
+  x.fillText(l, cx, y); return y;
+}
+function kartuKoreksi() {
+  const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d"), F = '"Segoe UI",system-ui,sans-serif';
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#17212B"); g.addColorStop(1, "#2C3E50");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = "#5D6D7E"; x.lineWidth = 4; rr(x, 40, 40, W - 80, H - 80, 40); x.stroke();
+  x.strokeStyle = "#F2B84B"; x.lineWidth = 14; x.lineCap = "round";
+  x.beginPath(); x.arc(W / 2 - 12, 230, 62, 0, 7); x.stroke(); x.beginPath(); x.moveTo(W / 2 + 32, 274); x.lineTo(W / 2 + 82, 324); x.stroke();
+  x.textAlign = "center"; x.fillStyle = "#F2B84B"; x.font = "700 34px " + F; x.fillText("KARTU VERSI KOREKSI", W / 2, 430);
+  x.fillStyle = "#F2F5F5"; x.font = "800 66px " + F;
+  let y = bungkus(x, "Yuk cek dulu sebelum disebar!", W / 2, 530, W - 200, 78);
+  x.fillStyle = "#AAB7B8"; x.font = "500 42px " + F;
+  y = bungkus(x, "Halo, makasih sudah berbagi info. Sebelum diteruskan, yuk kita cek dulu sumbernya bareng-bareng. Kalau pesannya minta OTP, kata sandi, atau KTP, sebaiknya jangan diberikan dulu ya.", W / 2, y + 70, W - 200, 62);
+  const tips = ["Cek sumber", "Jaga OTP dan KTP", "Ragu? Tahan dulu"]; y += 90;
+  tips.forEach((t, i) => { const a = 110 + i * 295; x.fillStyle = "#34495E"; rr(x, a, y, 270, 80, 40); x.fill(); x.fillStyle = "#F2F5F5"; x.font = "600 27px " + F; x.fillText(t, a + 135, y + 51); });
+  x.fillStyle = "#5D6D7E"; x.fillRect(140, H - 230, W - 280, 3);
+  x.fillStyle = "#F2F5F5"; x.font = "700 36px " + F; x.fillText("Dari: " + namaPemain, W / 2, H - 160);
+  x.fillStyle = "#85929E"; x.font = "500 30px " + F; x.fillText("Detektif Hoaks dan Phishing", W / 2, H - 110);
+  return c;
+}
+function salinGambar(t) {
+  if (!kartuC) return;
+  const m = () => { t.textContent = "Klik kanan atau tekan lama gambar untuk menyalin atau menyimpan"; };
+  if (!navigator.clipboard || !window.ClipboardItem) return m();
+  const blob = new Promise(r => kartuC.toBlob(r, "image/png"));
+  navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(() => { t.textContent = "Gambar tersalin"; }, m);
+}
+const DEF = {
+  "Asli": "Asli: informasi benar dari sumber resmi.",
+  "Hoaks": "Hoaks: kabar palsu atau menyesatkan yang ingin kamu percaya dan sebarkan.",
+  "Phishing": "Phishing: jebakan agar kamu memberikan data atau uang.",
+  "Belum Bisa Dipastikan": "Belum Bisa Dipastikan: belum ada bukti benar atau salah."
+};
+function istilahHTML() {
+  return `<ul class="istilah">
+  <li><b>Asli</b>: benar dan dari sumber resmi.</li>
+  <li><b>Hoaks</b>: kabar palsu yang minta disebarkan.</li>
+  <li><b>Phishing</b>: jebakan agar kamu memberi data atau uang.</li>
+  <li><b>Belum Bisa Dipastikan</b>: belum ada bukti. Cek dulu.</li></ul>
+  <p class="redup">Hoaks menipu pikiranmu, phishing menipu agar kamu memberi data atau uang.</p>`;
+}
+function layarCara() {
+  tampil(`<h2>Cara bermain</h2>
+  <div class="kartu">
+    <div class="langkah"><span>1</span><div>Baca pesan di setiap kasus.</div></div>
+    <div class="langkah"><span>2</span><div>Ketuk bagian yang mencurigakan agar ditandai.</div></div>
+    <div class="demo"><div class="gel">Masukkan password akun kampusmu. <i class="cek">✓</i></div></div>
+    <div class="langkah"><span>3</span><div>Pilih penilaianmu, lalu tindakanmu.</div></div>
+    <div class="langkah"><span>4</span><div>Baca penjelasannya.</div></div>
+  </div>
+  <div class="kartu"><h3>Apa bedanya?</h3>${istilahHTML()}</div>
+  <button onclick="layarMenu()">Mengerti</button>`);
+}
+function hitung(id, n) {
+  const e = document.getElementById(id); if (!e) return;
+  let t = 0; (function f() { t++; e.textContent = Math.round(n * Math.min(1, t / 40)); if (t < 40) requestAnimationFrame(f); })();
+}
+const _layarHasil = layarHasil;
+layarHasil = function () {
+  _layarHasil(); hitung("angka", skor); bunyi("baik");
+  kartuC = kartuKoreksi(); const im = document.getElementById("gbrKoreksi"); if (im) im.src = kartuC.toDataURL("image/png");
+};
+tombolSuara();
+
+// Mulai dari Janji Detektif
+layarJanji();
+</script>
+</body>
+</html>

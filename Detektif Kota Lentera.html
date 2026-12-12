@@ -1,0 +1,1233 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detektif Kota Lentera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --malam:#121c33;--malam2:#1c2b4d;--kertas:#f5ead0;--kertas2:#e6d4a8;--tinta:#1b1b1f;
+  --kuning:#ffc83d;--merah:#d9453b;--hijau:#37a872;--biru:#4a86c9;--ungu:#8160b5;--redup:#a9b8d6;
+  --komik:Bangers,Impact,"Arial Narrow",sans-serif;--mesin:"Special Elite","Courier New",monospace;
+  --hujan:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg stroke='%23cfe0ff' stroke-width='1.2' stroke-linecap='round' opacity='.55'%3E%3Cpath d='M10 8l-4 18M44 60l-4 18M80 20l-4 18M100 90l-4 18M25 100l-4 18M62 104l-4 18M92 50l-4 18M15 55l-4 18'/%3E%3C/g%3E%3C/svg%3E");
+  --butir:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--malam);color:#f3efe3;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--kuning);outline-offset:2px}
+
+/* ---------- latar kota malam ---------- */
+#latar{position:fixed;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(#0a1126,#1b2a52 62%,#2f4373)}
+#latar::after{content:"";position:absolute;inset:0;background-image:var(--hujan),var(--hujan);background-size:120px 120px,190px 190px;opacity:.35;animation:turun .55s linear infinite}
+@keyframes turun{to{background-position:0 120px,0 190px}}
+#latar svg{position:absolute;left:0;bottom:0;width:100%;height:55%}
+.bulan{position:absolute;top:7%;right:11%;width:60px;height:60px;border-radius:50%;background:#fff1bd;box-shadow:0 0 40px 12px rgba(255,236,170,.3);animation:bulan 10s ease-in-out infinite alternate}
+@keyframes bulan{to{transform:translateY(10px)}}
+.awan{position:absolute;height:24px;border-radius:20px;background:#2b3c68;opacity:.75;animation:awan linear infinite}
+.awan::before{content:"";position:absolute;left:18%;top:-12px;width:42%;height:24px;border-radius:20px;background:inherit}
+@keyframes awan{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 160px))}}
+.bintang{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:kerlip 3s infinite}
+@keyframes kerlip{50%{opacity:.15}}
+.kl{animation:kl 4s steps(1) infinite}
+@keyframes kl{0%,70%{opacity:1}75%{opacity:.2}80%{opacity:1}90%{opacity:.35}}
+.neon{font:14px var(--komik);fill:#ff6b9d;letter-spacing:2px;animation:neon 3.4s steps(1) infinite}
+@keyframes neon{0%,30%,34%,60%,64%,100%{opacity:1}32%,62%{opacity:.15}}
+#film{position:fixed;inset:0;z-index:60;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.5)),var(--butir);opacity:.2;animation:butir .5s steps(4) infinite}
+@keyframes butir{25%{background-position:0 0,30px 40px}50%{background-position:0 0,-50px 20px}75%{background-position:0 0,20px -60px}}
+#kilat{position:fixed;inset:0;z-index:55;background:#e5eeff;opacity:0;pointer-events:none}
+#kilat.nyala{animation:kilat .55s}
+@keyframes kilat{0%{opacity:0}8%{opacity:.8}20%{opacity:.1}32%{opacity:.6}100%{opacity:0}}
+
+/* ---------- layar ---------- */
+#layar{max-width:640px;margin:0 auto;padding:60px 14px 56px;position:relative}
+#layar.iris{animation:iris .7s ease-out}
+@keyframes iris{from{clip-path:circle(0% at 50% 35%)}to{clip-path:circle(150% at 50% 35%)}}
+.st{animation:muncul .45s both}
+@keyframes muncul{from{opacity:0;transform:translateY(14px) rotate(-.6deg)}}
+#layar.getar{animation:getarL .35s}
+@keyframes getarL{25%{transform:translate(-5px,3px)}50%{transform:translate(5px,-3px)}75%{transform:translate(-3px,-2px)}}
+h1,h2,h3{margin:0 0 8px;line-height:1.15}
+h2{font:30px var(--komik);letter-spacing:1.5px;color:var(--kuning);text-shadow:2px 2px 0 var(--tinta)}
+h3{font:20px var(--komik);letter-spacing:1px;color:#8b2a22}
+.gelap h3,.redup-h{color:var(--kuning)}
+.redup{color:var(--redup);font-size:14px}
+.tengah{text-align:center}
+
+.btn{display:block;width:100%;margin:12px 0;padding:11px 14px;background:var(--kuning);color:var(--tinta);border:3px solid var(--tinta);border-radius:12px 15px 11px 14px;font:23px var(--komik);letter-spacing:1.5px;box-shadow:0 5px 0 var(--tinta);transition:transform .1s,box-shadow .1s,filter .15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-2px) rotate(-.3deg)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tinta)}
+.btn.abu{background:var(--kertas2);font-size:19px}
+.pil{display:block;width:100%;margin:9px 0;padding:11px 13px;text-align:left;background:var(--kertas);color:var(--tinta);border:3px solid var(--tinta);border-radius:10px 13px 9px 12px;box-shadow:4px 4px 0 rgba(0,0,0,.6);transition:transform .1s}
+.pil:hover{transform:translate(-1px,-2px) rotate(-.3deg)}
+.pil:active{transform:translate(3px,3px);box-shadow:1px 1px 0 rgba(0,0,0,.6)}
+.pil b{font-family:var(--mesin)}
+.pil.cek{display:flex;gap:10px;align-items:flex-start}
+.pil.cek .kotak{flex:none;width:22px;height:22px;border:3px solid var(--tinta);border-radius:5px;background:#fff;margin-top:2px;position:relative}
+.pil.cek.on{background:#fff3c4}
+.pil.cek.on .kotak::after{content:"";position:absolute;left:3px;top:-6px;width:8px;height:15px;border:solid var(--merah);border-width:0 5px 5px 0;transform:rotate(40deg)}
+.kecil{display:inline-block;margin:6px 0;padding:6px 12px;border:2px solid var(--redup);border-radius:20px;background:transparent;color:var(--redup);font-size:13px}
+
+/* kertas berkas */
+.berkas{position:relative;background:var(--kertas);color:var(--tinta);border:3px solid var(--tinta);border-radius:5px 9px 6px 10px;padding:16px;margin:16px 0;box-shadow:6px 6px 0 rgba(0,0,0,.55);background-image:repeating-linear-gradient(transparent 0 27px,rgba(120,90,40,.12) 27px 28px);overflow-wrap:anywhere}
+.berkas:nth-of-type(odd){transform:rotate(-.35deg)}
+.berkas:nth-of-type(even){transform:rotate(.3deg)}
+.berkas::before{content:"";position:absolute;top:-13px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(255,235,150,.75);border:1px solid rgba(0,0,0,.15);transform:rotate(-2deg)}
+.berkas p{margin:6px 0}
+.mesin{font-family:var(--mesin)}
+.gelap{background:rgba(10,16,34,.82);border:3px solid var(--redup);border-radius:10px;padding:14px;margin:14px 0}
+
+/* ---------- panggung adegan ---------- */
+.panggung{position:relative;aspect-ratio:5/3;border:4px solid var(--tinta);border-radius:8px;overflow:hidden;background:#000;box-shadow:0 0 0 3px var(--kertas),8px 8px 0 rgba(0,0,0,.6)}
+.isi{position:absolute;inset:0;animation:dolly 14s ease-out forwards}
+@keyframes dolly{from{transform:scale(1)}to{transform:scale(1.07)}}
+.isi.getar{animation:getarI .5s}
+@keyframes getarI{20%{transform:translate(-6px,3px) scale(1.04)}50%{transform:translate(6px,-3px) scale(1.04)}80%{transform:translate(-3px,2px) scale(1.04)}}
+.latar{position:absolute;inset:0;width:100%;height:100%}
+.hujan{position:absolute;inset:0;background-image:var(--hujan);background-size:120px 120px;opacity:.5;animation:turun2 .5s linear infinite;pointer-events:none}
+.dalam .hujan{opacity:.1}
+@keyframes turun2{to{background-position:0 120px}}
+.bt,.bb{position:absolute;left:0;right:0;height:7%;background:#000;z-index:5;animation:bar .6s ease-out both}
+.bt{top:0;transform-origin:top}.bb{bottom:0;transform-origin:bottom}
+@keyframes bar{from{transform:scaleY(0)}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:6;pointer-events:none}
+.flash.on{animation:kilat .55s}
+.lampu{animation:lampu 3s ease-in-out infinite}
+@keyframes lampu{0%,100%{opacity:1}45%{opacity:.75}50%{opacity:1}55%{opacity:.5}}
+.tokoh{position:absolute;bottom:4%;z-index:3;transition:filter .3s,opacity .3s}
+.tokoh.kr{animation:masukKr .65s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d)}
+.tokoh.dr{animation:masukDr .65s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d)}
+@keyframes masukKr{from{transform:translateX(-90px);opacity:0}}
+@keyframes masukDr{from{transform:translateX(90px);opacity:0}}
+.tokoh.redup{filter:brightness(.62)}
+.badan{transform:scale(var(--sk,1));transform-origin:50% 100%}
+.badan.balik{transform:scale(var(--sk,1)) scaleX(-1)}
+.sv{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%;animation:napas 3s ease-in-out infinite}
+@keyframes napas{50%{transform:scaleY(1.025)}}
+.bicara .sv{animation:lompat .36s ease-in-out infinite alternate}
+@keyframes lompat{to{transform:translateY(-5px) rotate(-1deg)}}
+.mata{transform-box:fill-box;transform-origin:center;animation:kedip 4s infinite}
+@keyframes kedip{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.mulut{transform-box:fill-box;transform-origin:center}
+.bicara .mulut{animation:bicara .26s infinite alternate}
+@keyframes bicara{to{transform:scaleY(2.1)}}
+.kaca{transform-box:view-box;transform-origin:96px 178px;animation:kacaG 2.8s ease-in-out infinite}
+@keyframes kacaG{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+.tanda{position:absolute;left:46%;top:-6%;font:900 34px var(--komik);color:var(--merah);text-shadow:2px 2px 0 #fff,-2px 2px 0 #fff;opacity:0;pointer-events:none}
+.tanda.on{animation:tanda 1s both}
+@keyframes tanda{0%{opacity:0;transform:scale(.3) rotate(-20deg)}25%{opacity:1;transform:scale(1.3) rotate(8deg)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-12px)}}
+.mata-dl{animation:dl 2.2s ease-in-out infinite}
+@keyframes dl{50%{opacity:.35}}
+.dj{position:absolute;right:5%;top:7%;width:17%;z-index:2;opacity:0;filter:drop-shadow(0 0 8px rgba(255,200,61,.5));transform:translateY(24px)}
+.dj.tampak{animation:bayang 1s ease-out forwards}
+@keyframes bayang{to{opacity:.92;transform:none}}
+.dj.bicara{animation:none;opacity:1;transform:none}
+.prop{position:absolute;left:42%;top:12%;width:16%;z-index:4;animation:melayang 2.4s ease-in-out infinite}
+@keyframes melayang{50%{transform:translateY(-8px) rotate(4deg)}}
+.layarhp{animation:layarhp 1.2s steps(1) infinite}
+@keyframes layarhp{50%{opacity:.55}}
+.teksbox{position:relative;margin-top:22px;padding:18px 16px 16px;min-height:104px;background:var(--kertas);color:var(--tinta);border:3px solid var(--tinta);border-radius:6px 12px 7px 11px;box-shadow:5px 5px 0 rgba(0,0,0,.6);cursor:pointer}
+.teksbox .nama{position:absolute;top:-16px;left:12px;background:var(--kuning);border:3px solid var(--tinta);padding:0 12px;font:20px var(--komik);letter-spacing:1px;transform:rotate(-1.5deg)}
+.teksbox p{margin:0;font-family:var(--mesin);font-size:16px;line-height:1.5;min-height:3em}
+.teksbox .lanjut{position:absolute;right:12px;bottom:6px;color:var(--merah);opacity:0}
+.teksbox.tamat .lanjut{opacity:1;animation:kerlip .8s infinite}
+.lewat{display:block;margin:12px auto 0;padding:5px 14px;border:2px solid var(--redup);border-radius:20px;background:transparent;color:var(--redup);font-size:13px}
+
+/* ---------- judul ---------- */
+.judul{position:relative;text-align:center;padding-top:6px}
+.sorot{position:absolute;left:0;right:0;top:-30px;height:340px;pointer-events:none;overflow:hidden}
+.sorot i{position:absolute;bottom:0;width:150px;height:340px;background:linear-gradient(to top,rgba(255,236,170,.35),transparent);clip-path:polygon(40% 100%,60% 100%,100% 0,0 0);transform-origin:50% 100%}
+.sorot i:first-child{left:6%;animation:ayun 5s ease-in-out infinite alternate}
+.sorot i:last-child{right:6%;animation:ayun 6.5s ease-in-out infinite alternate-reverse}
+@keyframes ayun{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.hero{position:relative;width:46%;margin:10px auto 0;animation:jalanDiam 1.6s ease-in-out infinite alternate}
+@keyframes jalanDiam{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.logo{position:relative;font:62px/.95 var(--komik);color:var(--kuning);letter-spacing:2px;margin:10px 0 4px;text-shadow:3px 3px 0 var(--tinta),-2px -2px 0 var(--tinta),3px -2px 0 var(--tinta),-2px 3px 0 var(--tinta),6px 7px 0 rgba(0,0,0,.45);transform:rotate(-2deg)}
+.logo small{display:block;font-size:30px;color:#fff;letter-spacing:7px}
+.sub{font-family:var(--mesin);color:var(--kertas);margin:0 0 6px}
+.berkas label{font:22px var(--komik);letter-spacing:1px}
+input{width:100%;font:inherit;font-family:var(--mesin);background:#fffdf3;color:var(--tinta);border:3px solid var(--tinta);border-radius:8px;padding:10px;margin:6px 0}
+
+/* ---------- menu ---------- */
+.folder{display:block;position:relative;width:100%;text-align:left;margin:22px 0 10px;padding:30px 16px 14px;background:var(--w);color:var(--tinta);border:3px solid var(--tinta);border-radius:4px 12px 8px 10px;box-shadow:5px 5px 0 rgba(0,0,0,.55);animation:muncul .5s both;transition:transform .12s}
+.folder::before{content:"";position:absolute;left:-3px;top:-17px;width:44%;height:18px;background:var(--w);border:3px solid var(--tinta);border-bottom:0;border-radius:9px 9px 0 0}
+.folder:hover{transform:translateY(-3px) rotate(-.4deg)}
+.folder .tab{position:absolute;left:12px;top:-14px;font:15px var(--komik);letter-spacing:1px;z-index:1}
+.folder b{display:block;font:27px var(--komik);letter-spacing:1px;text-shadow:1px 1px 0 rgba(255,255,255,.4)}
+.folder small{font-family:var(--mesin);font-size:13px}
+.folder .cap-kecil{position:absolute;right:10px;top:12px;font:16px var(--komik);color:#8b2a22;border:3px solid #8b2a22;padding:0 8px;border-radius:6px;transform:rotate(7deg);opacity:.9}
+.lcn{display:inline-block;margin:3px 3px 0 0;background:var(--kuning);color:var(--tinta);border:2px solid var(--tinta);border-radius:20px;padding:1px 10px;font-size:13px;font-weight:700;animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.15)}}
+
+/* ---------- klaper ---------- */
+.clap{width:min(320px,86%);margin:24px auto 0}
+.clap svg{width:100%;overflow:visible}
+.stik{transform-box:view-box;transform-origin:20px 78px;animation:tepuk 1s .35s cubic-bezier(.5,0,.8,1) both}
+@keyframes tepuk{from{transform:rotate(-26deg)}to{transform:rotate(0)}}
+
+/* ---------- bukti ---------- */
+.info{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;font-size:14px;color:var(--redup)}
+.strip{display:flex;gap:4px;padding:7px 6px;background:#09090e;border:2px solid #000;border-radius:4px;background-image:repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px 11px),repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px 11px);background-size:100% 3px;background-position:top,bottom;background-repeat:no-repeat}
+.strip i{flex:1;height:16px;margin:3px 0;background:#3a3a4c;border-radius:2px}
+.strip i.s{background:var(--kuning)}
+.strip i.n{background:#fff;animation:kerlip 1s infinite}
+.bukti{padding-top:26px}
+.tag{position:absolute;top:-15px;left:12px;background:var(--merah);color:#fff;border:2px solid var(--tinta);padding:0 12px;font:17px var(--komik);letter-spacing:1px;transform:rotate(-2deg);z-index:2}
+.bg{display:block;width:100%;text-align:left;margin:9px 0;padding:9px 12px;background:rgba(0,0,0,.05);border:2px dashed #8d7a52;border-radius:8px;color:var(--tinta);font-family:var(--mesin);font-size:15px;transition:transform .1s}
+.bg:active{transform:scale(.98)}
+.bg.ditandai{background:rgba(255,200,61,.6);border:2px solid var(--merah);box-shadow:0 0 0 3px var(--merah);transform:rotate(-.6deg);animation:coret .3s}
+.bg.ditandai::after{content:"  ← curiga";color:var(--merah);font:700 12px system-ui}
+@keyframes coret{from{transform:scale(1.04) rotate(2deg)}}
+.bg.sorot-k{animation:sorotK 1s ease-in-out infinite;box-shadow:0 0 0 3px var(--kuning),0 0 20px 5px rgba(255,200,61,.9);border-style:solid}
+@keyframes sorotK{50%{box-shadow:0 0 0 3px var(--kuning),0 0 6px 1px rgba(255,200,61,.6)}}
+.t-chat .bg{background:#fff;border:2px solid var(--tinta);border-radius:16px 16px 16px 3px;max-width:92%;box-shadow:2px 2px 0 var(--tinta)}
+.t-chat .bg:nth-of-type(even){margin-left:auto;background:#d8f5c8;border-radius:16px 16px 3px 16px}
+.t-email .bg{border:0;border-left:5px solid var(--biru);background:rgba(255,255,255,.65);border-radius:2px}
+.t-email .bg:first-of-type{font-weight:700}
+.t-berita{font-family:Georgia,serif;background-color:#e9e4d3}
+.t-berita .bg{font-family:Georgia,"Times New Roman",serif;border:0;border-bottom:1px solid #8a8473;border-radius:0;background:transparent}
+.t-berita .bg:first-of-type{font:900 21px/1.2 Georgia,serif;border-bottom:3px double var(--tinta)}
+.t-sms{background:#1d2b3b;color:#e8f9ff;background-image:none;border-radius:22px}
+.t-sms .bg{background:#2e4d68;color:#eaf9ff;border:0;border-radius:14px}
+.t-sms .tag{background:var(--biru)}
+.t-medsos .bg{background:#fff;border:2px solid #cdbf98;border-radius:6px}
+.t-medsos .bg:first-of-type{font-weight:700;border-color:var(--biru)}
+.kacabtn{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border:2px solid var(--kuning);border-radius:20px;background:rgba(255,200,61,.12);color:var(--kuning);font-weight:700;font-size:14px}
+.kacabtn:disabled{opacity:.4}
+.langkah{display:flex;gap:10px;align-items:center;margin:16px 0 6px;font:21px var(--komik);letter-spacing:1px}
+.langkah span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--kuning);color:var(--tinta);border:3px solid var(--tinta);display:grid;place-items:center;font-size:17px}
+.vonis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.cap-v{padding:9px 6px 7px;background:var(--kertas);border:4px double var(--c);border-radius:8px;color:var(--c);font:26px var(--komik);letter-spacing:2px;text-align:center;transform:rotate(var(--r));box-shadow:3px 3px 0 rgba(0,0,0,.55);transition:transform .12s}
+.cap-v small{display:block;font:12px/1.25 system-ui;letter-spacing:0;color:#4a4437;margin-top:2px}
+.cap-v:hover{transform:rotate(0) scale(1.04)}
+.cap-v:active{transform:scale(.94)}
+
+/* ---------- hasil ---------- */
+.stempel{display:inline-block;margin:6px 0 10px;padding:0 20px;font:52px var(--komik);letter-spacing:3px;border:6px solid;border-radius:12px;transform:rotate(-6deg);animation:slam .5s cubic-bezier(.2,1.8,.4,1) both;background:rgba(0,0,0,.35)}
+.stempel.ok{color:#5be0a0}.stempel.no{color:#ff7f72;border-style:dashed}
+@keyframes slam{from{transform:scale(3.2) rotate(-16deg);opacity:0}to{transform:scale(1) rotate(-6deg);opacity:1}}
+.skor{font:50px var(--komik);color:var(--kuning);text-shadow:3px 3px 0 var(--tinta);letter-spacing:2px}
+.baris{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed rgba(0,0,0,.3)}
+.ulas{display:flex;gap:10px;padding:7px 10px;margin:6px 0;border-radius:6px;background:rgba(255,255,255,.55);border-left:6px solid #aaa;animation:muncul .4s both}
+.ulas .ik{flex:none;width:18px;font-weight:900}
+.ulas.ok{border-left-color:var(--hijau)}.ulas.ok .ik{color:var(--hijau)}
+.ulas.lewat{border-left-color:#e0a000}.ulas.lewat .ik{color:#b07c00}
+.ulas.salah{border-left-color:var(--merah)}.ulas.salah .ik{color:var(--merah)}
+.polaroid{display:inline-block;background:#fffdf3;color:var(--tinta);padding:10px 12px 14px;border:2px solid var(--tinta);box-shadow:4px 5px 0 rgba(0,0,0,.5);font-family:var(--mesin);font-size:14px;transform:rotate(2deg);animation:tempel .6s .3s cubic-bezier(.3,1.6,.5,1) both;position:relative}
+.polaroid::before{content:"";position:absolute;left:50%;top:-8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--merah);border:2px solid var(--tinta)}
+@keyframes tempel{from{transform:translateY(-60px) rotate(-12deg) scale(1.4);opacity:0}}
+
+/* ---------- papan bukti ---------- */
+.papan{position:relative;margin:16px 0;padding:22px 14px 16px 40px;background:#a8743f;background-image:radial-gradient(rgba(0,0,0,.18) 1px,transparent 1.5px);background-size:9px 9px;border:6px solid #5b3a1e;border-radius:8px;box-shadow:inset 0 0 22px rgba(0,0,0,.45),6px 6px 0 rgba(0,0,0,.5)}
+.tali{position:absolute;left:17px;top:26px;bottom:60px;width:4px;background:var(--merah);transform-origin:top;animation:tarik 2s ease-out both}
+@keyframes tarik{from{transform:scaleY(0)}}
+.catat{position:relative;margin:16px 0;padding:10px 12px;background:#fff8d6;color:var(--tinta);font-family:var(--mesin);font-size:15px;box-shadow:3px 4px 0 rgba(0,0,0,.4);transform:rotate(var(--r));animation:tempel .5s both;animation-delay:var(--d)}
+.catat::before{content:"";position:absolute;left:-29px;top:12px;width:15px;height:15px;border-radius:50%;background:var(--merah);border:2px solid var(--tinta)}
+.catat b{display:block;font:15px var(--komik);letter-spacing:1px;color:#8b2a22}
+.misteri{display:flex;align-items:center;gap:12px;margin-top:20px;padding:10px;background:#0f1220;border:3px solid var(--kuning);color:#fff;font:24px var(--komik);letter-spacing:1px;animation:muncul .6s 1.6s both}
+.misteri svg{width:46px;flex:none}
+
+/* ---------- misc ---------- */
+.demo{background:var(--malam);border-radius:10px;padding:12px;margin:8px 0}
+.gel{display:inline-block;background:#fff;color:var(--tinta);border:2px solid var(--tinta);border-radius:14px 14px 14px 3px;padding:7px 12px;font-family:var(--mesin);animation:demo 3.6s infinite}
+.cekk{opacity:0;font-style:normal;animation:cekk 3.6s infinite;color:var(--merah)}
+@keyframes demo{0%,40%{box-shadow:none}50%,90%{background:rgba(255,200,61,.7);box-shadow:0 0 0 3px var(--merah)}100%{box-shadow:none}}
+@keyframes cekk{0%,45%{opacity:0}55%,90%{opacity:1}100%{opacity:0}}
+.istilah{padding-left:18px;margin:8px 0}.istilah li{margin:6px 0}
+details.berkas summary{cursor:pointer;font:20px var(--komik);letter-spacing:1px;color:#8b2a22}
+textarea{width:100%;min-height:170px;font:14px var(--mesin);background:#fffdf3;color:var(--tinta);border:3px solid var(--tinta);border-radius:8px;padding:10px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--kertas);color:var(--tinta);border:3px solid var(--tinta);padding:8px 16px;border-radius:10px;font-family:var(--mesin);font-size:14px;z-index:90;opacity:0;transition:.25s;max-width:90vw;text-align:center;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%)}
+#suara{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:70;width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--kertas);color:var(--tinta);border:3px solid var(--tinta);box-shadow:3px 3px 0 rgba(0,0,0,.6)}
+@media (hover:none){.btn:hover,.pil:hover,.folder:hover{transform:none;filter:none}}
+@media (max-width:420px){.logo{font-size:50px}.logo small{font-size:24px}.cap-v{font-size:22px}#layar{padding-left:10px;padding-right:10px}.teksbox p{font-size:15px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="latar"><div class="bulan"></div></div>
+<div id="film"></div>
+<div id="kilat"></div>
+<button id="suara" onclick="ubahSuara()" aria-label="Suara" title="Suara"></button>
+<div id="toast" role="status"></div>
+<main id="layar"><div class="berkas"><h3>Memuat game...</h3>
+<p>Kalau layar ini tidak berubah, buka lewat Chrome atau Safari ya.</p>
+<noscript><p><b>JavaScript mati.</b> Nyalakan dulu supaya game bisa jalan.</p></noscript></div></main>
+
+<script>
+window.addEventListener("error", e => {
+  if (document.getElementById("galat")) return;
+  const d = document.createElement("div"); d.id = "galat";
+  d.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99;background:#d9453b;color:#fff;padding:8px 12px;font:13px system-ui";
+  d.textContent = "Ada error: " + (e.message || "tidak diketahui") + " (baris " + e.lineno + ")";
+  document.body.appendChild(d);
+});
+
+const URUTAN = ["paket", "banjir", "topeng"];
+const A = (set, tokoh, prop, dialog) => ({ set, tokoh, prop, dialog });
+
+const CERITA = {
+  paket: {
+    judul: "Paket dari Langit", pangkat: "Murid Detektif", warna: "#f3c969", kaca: 3, bantuan: "jumlah",
+    pembuka: A("kantor", ["laras", "pipit"], null, [
+      ["laras", "Selamat datang di Biro Detektif Lentera, {n}. Kota kita lagi kebanjiran pesan palsu."],
+      ["pipit", "Saya Pipit, asisten magang! Tugas saya bikin kopi, tugas Kakak bikin kasus beres!"],
+      ["laras", "Kasus pertama: warga Pasar Senja terus dapat kabar paket aneh. Pelakunya dijuluki Kurir Hantu.", "petir"],
+      ["pipit", "Eh... barusan ada bayangan di jendela. Kakak lihat nggak?", "dalang"],
+      ["laras", "Abaikan dulu. Berangkat ke Pasar Senja!"]
+    ]),
+    kasus: [
+      { adegan: A("pasar", ["ratna"], "ponsel", [
+          ["ratna", "Nak {n}, HP Ibu bunyi terus! Katanya paket Ibu nyangkut, disuruh bayar ongkir."],
+          ["kamu", "Tenang, Bu. Coba kita lihat pesannya bareng-bareng."]]),
+        jenis: "Chat WhatsApp",
+        bagian: [
+          ["Dari: +62 8XX-XXXX-1234 (kurir-lentera)", "Nomor biasa, bukan layanan resmi ekspedisi."],
+          ["Paket Ibu tertahan di gudang. Ongkir kurang Rp4.500.", "Nominal kecil dipakai supaya korban lengah."],
+          ["Bayar lewat tautan: cek-resi-lentera.example/bayar", "Tautan bukan situs resmi ekspedisi."],
+          ["Kalau tidak bayar 2 jam, paket dikembalikan.", "Tekanan waktu."] ],
+        jawaban: "Phishing", lanjut: "data",
+        alasan: "Pesan ini mengajak bayar lewat tautan palsu untuk mencuri data kartu atau akun.",
+        verifikasi: "Buka aplikasi ekspedisi resmi lalu cek nomor resi di sana, jangan lewat tautan di chat.",
+        jejak: "Kurir Hantu memakai nama ekspedisi dan minta bayar kecil-kecilan." },
+      { adegan: A("pasar", ["hendra", "pipit"], "kertas", [
+          ["hendra", "Ini pesan berantai di grup RT. Katanya minuman botol merek 'Segarin' ada racunnya!"],
+          ["pipit", "Wah, serem. Tapi kok tanda serunya banyak banget ya..."]]),
+        jenis: "Pesan Berantai",
+        bagian: [
+          ["Diteruskan berkali-kali", "Asal pesan tidak jelas."],
+          ["PERINGATAN! Minuman Segarin MENGANDUNG RACUN, 5 orang meninggal!", "Klaim menakutkan tanpa data korban."],
+          ["Kata dokter di RS besar (namanya tidak disebut).", "Sumber tanpa nama."],
+          ["Kirim ke SEMUA grup sebelum terlambat!", "Memaksa untuk menyebar."] ],
+        jawaban: "Hoaks", lanjut: "bagikan",
+        alasan: "Tidak ada lembaga resmi, nama dokter, atau data kejadian. Isinya cuma ajakan menyebar.",
+        verifikasi: "Cek situs BPOM atau media berita yang terpercaya.",
+        jejak: "Si pembuat suka menakut-nakuti dan menyuruh pesan disebar." },
+      { adegan: A("kantor", ["pipit"], "surat", [
+          ["pipit", "Kak, kemarin saya beli kabel charger. Ini email dari tokonya. Aman nggak ya?"],
+          ["kamu", "Kita periksa dulu. Jangan langsung percaya, jangan juga langsung curiga."]]),
+        jenis: "Email",
+        bagian: [
+          ["Dari: pesanan@tokolentera.example (sama dengan alamat di aplikasi)"],
+          ["Pesananmu #LT-2041 sedang dikirim."],
+          ["Lacak lewat menu Pesanan di aplikasi Toko Lentera."],
+          ["Kami tidak pernah meminta kata sandi atau kode OTP."] ],
+        jawaban: "Asli", lanjut: "bagikan", pribadi: true,
+        alasan: "Alamat cocok, tidak ada tautan aneh, dan menyuruh cek lewat aplikasi sendiri.",
+        verifikasi: "Cocokkan nomor pesanan di aplikasi resmi.",
+        jejak: "Pesan asli tidak menekan dan tidak minta data. Ini pembanding yang bagus." },
+      { adegan: A("ruang", ["dinda"], "ponsel", [
+          ["dinda", "Aku jual jaket bekas di marketplace. Pembelinya baik banget, katanya salah transfer kebanyakan."],
+          ["kamu", "Hmm. Coba tunjukkan chat-nya."]]),
+        jenis: "Chat Marketplace",
+        bagian: [
+          ["Dari: pembeli_baru88 (akun dibuat kemarin)", "Akun baru tanpa riwayat jual beli."],
+          ["Aku sudah transfer Rp1.500.000, kelebihan Rp1.000.000. Ini foto buktinya.", "Foto bukti transfer gampang dipalsukan."],
+          ["Tolong kembalikan kelebihannya sekarang ya kak.", "Minta uang kembali sebelum saldo dicek."],
+          ["Aku buru-buru, nanti kukasih bintang 1 kalau lama.", "Mengancam dan menekan."] ],
+        jawaban: "Phishing", lanjut: "uang",
+        alasan: "Ini modus kelebihan transfer: bukti dipalsukan, korban disuruh mengirim uang asli.",
+        verifikasi: "Cek saldo langsung di aplikasi bank sendiri, bukan lewat foto bukti.",
+        jejak: "Kurir Hantu juga menyamar jadi pembeli dan menekan pakai ancaman ulasan." },
+      { adegan: A("pasar", ["hendra"], "ponsel", [
+          ["hendra", "Katanya gudang ekspedisi di Jalan Kenanga kebakaran. Paket warga hangus semua!"],
+          ["kamu", "Tahan dulu, Pak. Ini kabar dari siapa?"]]),
+        jenis: "Chat WhatsApp",
+        bagian: [
+          ["Dari: Mas Joko, tukang parkir pasar"],
+          ["Tadi aku lihat asap hitam dari arah gudang ekspedisi."],
+          ["Belum tahu pasti itu gudangnya atau bukan."],
+          ["Aku belum lihat berita resminya."] ],
+        jawaban: "Belum Bisa Dipastikan", lanjut: "bagikan",
+        alasan: "Saksinya jujur, tapi belum ada bukti. Ini bukan hoaks, tapi juga belum terbukti.",
+        verifikasi: "Tunggu info dari pemadam kebakaran, ekspedisi, atau berita resmi.",
+        jejak: "Tidak semua kabar buatan Kurir Hantu. Yang belum jelas ditahan dulu." }
+    ],
+    kesimpulan: { tanya: "Pilih semua pernyataan yang cocok dengan pola Kurir Hantu.",
+      opsi: [["Menyamar sebagai kurir atau pembeli", 1],
+             ["Memakai nominal kecil dan batas waktu supaya korban buru-buru", 1],
+             ["Mengarahkan korban ke tautan atau transfer di luar aplikasi resmi", 1],
+             ["Selalu bekerja siang hari di Pasar Senja", 0],
+             ["Hanya menyebar kabar soal cuaca", 0]] },
+    lapor: ["Langkah lapor apa yang tepat untuk Bu Ratna dan Dinda?",
+      ["Kirim ulang pesan ke semua kontak supaya semua tahu", "Simpan tangkapan layar, blokir nomornya, lalu lapor ke ekspedisi atau platform resmi", "Balas pesannya dan marahi pelaku"], 1],
+    endingBaik: A("pasar", ["ratna", "pipit"], null, [
+      ["ratna", "Alhamdulillah Ibu nggak jadi klik tautannya. Makasih ya, Nak {n}!"],
+      ["pipit", "Kurir Hantu ketahuan! Eh... itu siapa di atap?", "dalang"],
+      ["dalang", "Lumayan untuk murid baru. Tapi kota ini panggungku...", "petir"],
+      ["laras", "Kamu resmi naik pangkat jadi Detektif Muda, {n}. Lanjut ke kasus banjir kabar!"]]),
+    endingBuruk: A("pasar", ["ratna", "pipit"], null, [
+      ["ratna", "Ibu masih bingung mana yang asli, Nak. Pelan-pelan ya jelasinnya."],
+      ["pipit", "Masih ada pesan palsu yang beredar. Tapi belum terlambat kok!"],
+      ["laras", "Periksa ulang jejaknya dan coba lagi, {n}."]])
+  },
+
+  banjir: {
+    judul: "Banjir Kabar", pangkat: "Detektif Muda", warna: "#8cc7e8", kaca: 2, bantuan: "arah",
+    pembuka: A("jalan", ["laras", "pipit"], null, [
+      ["laras", "Sudah tiga hari hujan. Sungai naik, dan kabar palsu ikut banjir."],
+      ["pipit", "Semua grup warga ramai. Semua panik, semua main teruskan!"],
+      ["laras", "Pelakunya kita sebut Si Gema. Ia menggemakan kabar sampai orang percaya.", "petir"],
+      ["pipit", "Hati-hati, {n}. Dia suka memanfaatkan rasa takut."]
+    ]),
+    kasus: [
+      { adegan: A("jalan", ["dinda", "pipit"], "ponsel", [
+          ["dinda", "Kak! Bendungan katanya jebol! Aku mau share ke semua grup sekarang!"],
+          ["kamu", "Tahan dulu jarimu. Kita bedah pesannya."]]),
+        jenis: "Pesan Berantai",
+        bagian: [
+          ["Diteruskan berkali-kali", "Asal pesan tidak diketahui."],
+          ["BENDUNGAN LENTERA JEBOL! Segera mengungsi ke gunung!", "Perintah mengungsi tanpa pengumuman resmi."],
+          ["[foto banjir, di sudut ada tulisan kecil 'Banjir 2019']", "Foto lama dipakai ulang."],
+          ["Dari kerabat orang dalam. Jangan bilang siapa-siapa.", "Sumber rahasia, tidak bisa dicek."],
+          ["Sebarkan sebelum terlambat!", "Mendesak untuk menyebar."] ],
+        jawaban: "Hoaks", lanjut: "bagikan",
+        alasan: "Fotonya lama, tidak ada sumber resmi, dan isinya mengajak panik.",
+        verifikasi: "Cek akun resmi BPBD dan pemerintah kota.",
+        jejak: "Si Gema memakai foto lama supaya kabarnya tampak nyata." },
+      { adegan: A("jalan", ["laras"], "kertas", [
+          ["laras", "Ini pengumuman dari BPBD. Bandingkan dengan pesan tadi, {n}."]]),
+        jenis: "Pengumuman",
+        bagian: [
+          ["Dari akun resmi: BPBD Kota Lentera (tertaut di situs kota)"],
+          ["Status Siaga 2: sungai Lentera naik 40 cm."],
+          ["Warga bantaran sungai diminta bersiap, belum perlu mengungsi."],
+          ["Info terbaru ada di bpbd.lentera.example."] ],
+        jawaban: "Asli", lanjut: "bagikan",
+        alasan: "Akun resmi, isinya terukur, dan menyertakan sumber yang bisa dicek.",
+        verifikasi: "Cocokkan dengan situs resmi BPBD.",
+        jejak: "Kabar asli menyebut angka dan sumber, bukan menyuruh panik." },
+      { adegan: A("ruang", ["hendra"], "ponsel", [
+          ["hendra", "Ada yang kirim nomor rekening untuk korban banjir. Bapak mau transfer lima ratus ribu."],
+          ["kamu", "Sebentar, Pak. Niatnya mulia, tapi kita periksa dulu."]]),
+        jenis: "Postingan Medsos",
+        bagian: [
+          ["Akun: @peduli_banjir_lentera (dibuat 2 hari lalu)", "Akun baru, tidak ada riwayat kegiatan."],
+          ["[foto anak menangis di tengah banjir]", "Foto bisa diambil dari tempat lain."],
+          ["Donasi ke rekening pribadi a.n. Budi S. 0000-1111-22", "Penggalangan dana resmi tidak memakai rekening pribadi."],
+          ["Transfer sekarang, laporan menyusul.", "Tidak ada keterbukaan laporan."] ],
+        jawaban: "Phishing", lanjut: "uang",
+        alasan: "Penggalangan dana palsu memanfaatkan rasa kasihan, dan uang masuk ke rekening pribadi.",
+        verifikasi: "Salurkan lewat lembaga resmi yang punya izin dan laporan terbuka.",
+        jejak: "Si Gema memanfaatkan rasa kasihan, bukan cuma rasa takut." },
+      { adegan: A("jalan", ["pipit"], "ponsel", [
+          ["pipit", "Postingan warga: jembatan Kenanga retak! Fotonya jelas, lokasinya disebut juga."],
+          ["kamu", "Menarik. Yang ini terasa beda dari tadi."]]),
+        jenis: "Postingan Warga",
+        bagian: [
+          ["Akun: Rina (akun lama, sering memposting kegiatan RT)"],
+          ["Jembatan Kenanga retak di sisi timur. Foto diambil tadi pagi."],
+          ["Aku sudah lapor ke kelurahan."],
+          ["Belum ada tanggapan resmi dari dinas."] ],
+        jawaban: "Belum Bisa Dipastikan", lanjut: "bagikan",
+        alasan: "Tampak jujur dan sudah dilaporkan, tapi belum ada konfirmasi dinas.",
+        verifikasi: "Tunggu konfirmasi dinas atau kelurahan, dan hindari jembatan itu dulu.",
+        jejak: "Warga jujur bisa saja benar. Belum terkonfirmasi tidak sama dengan hoaks." },
+      { adegan: A("kantor", ["laras"], "ponsel", [
+          ["laras", "Yang terakhir masuk ke ponsel saya pagi tadi. Menurutmu?"]]),
+        jenis: "SMS",
+        bagian: [
+          ["Dari: BANSOS-LENTERA (nomor tidak terdaftar)", "Pengirim bukan nomor atau situs resmi."],
+          ["Anda terpilih menerima bantuan banjir Rp600.000.", "Penerima bantuan tidak dipilih lewat SMS."],
+          ["Isi data di bansos-lentera.example/klaim (KTP, PIN ATM)", "Meminta KTP dan PIN."],
+          ["Berlaku sampai hari ini pukul 17.00.", "Tekanan waktu."] ],
+        jawaban: "Phishing", lanjut: "data",
+        alasan: "Tujuannya mengambil data KTP dan PIN.",
+        verifikasi: "Tanya ke kelurahan atau dinas sosial. Jangan isi data lewat tautan SMS.",
+        jejak: "SMS bantuan palsu ini dikirim dari jaringan yang sama dengan donasi palsu. Si Gema bekerja untuk seseorang." }
+    ],
+    kesimpulan: { tanya: "Pilih semua pernyataan yang cocok dengan cara kerja Si Gema.",
+      opsi: [["Memanfaatkan rasa takut dan rasa kasihan saat bencana", 1],
+             ["Memakai foto lama dan sumber tanpa nama", 1],
+             ["Menyamar sebagai lembaga bantuan untuk minta uang atau data", 1],
+             ["Hanya muncul saat cuaca cerah", 0],
+             ["Selalu menyertakan sumber resmi yang bisa dicek", 0]] },
+    lapor: ["Apa yang sebaiknya dilakukan warga saat melihat kabar bencana?",
+      ["Teruskan dulu, benar atau tidaknya urusan belakangan", "Cek akun resmi BPBD dulu, baru putuskan mau membagikan atau tidak", "Tunggu sampai ada yang menegur dulu"], 1],
+    endingBaik: A("jalan", ["hendra", "laras"], null, [
+      ["hendra", "Berkat kamu, grup RT berhenti menyebar kabar bendungan jebol. Terima kasih, {n}."],
+      ["laras", "Si Gema berhenti. Tapi ternyata dia cuma anak buah."],
+      ["dalang", "Kabar adalah panggungku. Selanjutnya, kubuka topengku sendiri.", "petir"],
+      ["laras", "Siap-siap, {n}. Kasus terakhir menunggu, dan kamu diangkat jadi Inspektur."]]),
+    endingBuruk: A("jalan", ["hendra", "pipit"], null, [
+      ["hendra", "Masih ada warga yang percaya bendungan jebol. Susah juga ya meluruskannya."],
+      ["pipit", "Kita belum kalah! Ayo periksa ulang jejaknya."]])
+  },
+
+  topeng: {
+    judul: "Topeng Sang Dalang", pangkat: "Inspektur Kota", warna: "#c8a2e0", kaca: 1, bantuan: "tanpa",
+    pembuka: A("kantor", ["laras", "pipit"], null, [
+      ["laras", "Semua jejak mengarah ke satu nama: Sang Dalang."],
+      ["pipit", "Kali ini pesannya sopan, rapi, kadang pakai suara mirip orang yang kita kenal."],
+      ["laras", "Ingat, {n}: tidak semua yang aneh itu palsu, dan tidak semua yang rapi itu asli.", "petir"]
+    ]),
+    kasus: [
+      { adegan: A("kantor", ["pipit"], "ponsel", [
+          ["pipit", "Kak, 'Bu Direktur' kirim voice note minta transfer. Suaranya mirip banget!"],
+          ["kamu", "Mirip belum tentu benar. Kita lihat lengkapnya."]]),
+        jenis: "Chat WhatsApp",
+        bagian: [
+          ["Dari: 'Bu Direktur' (nomor baru, foto profil sama dengan aslinya)", "Nomornya berbeda dari kontak asli."],
+          ["[voice note 0:12, suaranya mirip beliau]", "Suara sekarang bisa ditiru dengan teknologi."],
+          ["Tolong transfer Rp12 juta ke rekening vendor sebelum jam 3.", "Perintah transfer besar dan mendadak."],
+          ["Jangan bilang ke yang lain dulu ya, ini rahasia.", "Mengisolasi korban agar tidak bertanya."] ],
+        jawaban: "Phishing", lanjut: "uang",
+        alasan: "Penyamar meniru atasan. Suara dan foto meyakinkan, tapi nomornya baru, mendadak, dan rahasia.",
+        verifikasi: "Telepon atasan lewat nomor lama dan konfirmasi ke bagian keuangan.",
+        jejak: "Sang Dalang meniru orang yang dipercaya dan menyuruh korban merahasiakannya." },
+      { adegan: A("kantor", ["laras"], "surat", [
+          ["laras", "Setelah itu, bagian HRD kirim ini ke semua staf. Menurutmu?"]]),
+        jenis: "Email",
+        bagian: [
+          ["Dari: hrd@lentera-corp.example (sama dengan alamat di surat kontrak)"],
+          ["Waspada penipuan yang mengatasnamakan pimpinan."],
+          ["Perintah transfer hanya sah lewat sistem keuangan dan telepon konfirmasi."],
+          ["Laporkan pesan mencurigakan ke bagian TI kantor."] ],
+        jawaban: "Asli", lanjut: "bagikan",
+        alasan: "Alamat cocok, tidak meminta tindakan berisiko, dan memberi cara untuk memeriksa.",
+        verifikasi: "Cocokkan dengan pengumuman di intranet atau tanya HRD langsung.",
+        jejak: "Kantor sudah tahu ada penyamar. Laporanmu sangat dibutuhkan." },
+      { adegan: A("ruang", ["dinda"], "ponsel", [
+          ["dinda", "Temanku untung 30% per minggu dari robot trading! Aku mau ikut juga!"],
+          ["kamu", "Untung segede itu? Coba lihat tawarannya."]]),
+        jenis: "Postingan Medsos",
+        bagian: [
+          ["Akun: @cuan_bareng_robot (pengikut 80 ribu)", "Banyak pengikut belum tentu tepercaya, bisa akun bot."],
+          ["Robot trading: untung 30% per minggu, modal aman 100%!", "Untung besar tanpa risiko itu mustahil."],
+          ["Izin resmi dari lembaga keuangan? Tidak dicantumkan.", "Tidak ada izin dari lembaga keuangan resmi."],
+          ["Testimoni: [foto saldo member, namanya disamarkan]", "Testimoni gampang dibuat-buat."],
+          ["Daftar hari ini, setor modal minimal Rp2 juta ke rekening admin.", "Setor uang ke rekening pribadi."] ],
+        jawaban: "Phishing", lanjut: "uang",
+        alasan: "Janji untung besar dan 'modal aman' adalah ciri khas penipuan investasi.",
+        verifikasi: "Cek izin di situs OJK dan tanya orang yang paham keuangan.",
+        jejak: "Dengan umpan cuan, korban dibujuk menyetor uang." },
+      { adegan: A("ruang", ["ratna"], "kertas", [
+          ["ratna", "Anak Ibu kirim artikel: air rebusan daun anu bisa sembuhkan semua penyakit dalam tiga hari."],
+          ["kamu", "Wah. Ayo kita bongkar bareng, Bu."]]),
+        jenis: "Artikel Berita",
+        bagian: [
+          ["Peneliti Hebat Temukan Obat Segala Penyakit!", "Judul berlebihan."],
+          ["Studi membuktikan, kata pakar kesehatan (tanpa nama).", "Pakar dan studinya tidak disebutkan."],
+          ["Dokter tidak mau Anda tahu rahasia ini.", "Teori rahasia untuk menumbuhkan curiga pada ahli."],
+          ["Baca selengkapnya dan pesan paket herbal di sehat-alami.example", "Ujung-ujungnya jualan."] ],
+        jawaban: "Hoaks", lanjut: "bagikan",
+        alasan: "Klaim berlebihan tanpa sumber ilmiah, dan berujung ke jualan produk.",
+        verifikasi: "Tanya tenaga kesehatan atau cek situs Kementerian Kesehatan.",
+        jejak: "Sang Dalang memakai kabar palsu untuk jualan dan menumbuhkan curiga pada ahli." },
+      { adegan: A("jalan", ["hendra"], "ponsel", [
+          ["hendra", "Beredar video, katanya Wali Kota mau mengundurkan diri! Rekamannya bocor!"],
+          ["pipit", "Kak, hati-hati. Jangan-jangan ini rekayasa."]]),
+        jenis: "Video Singkat",
+        bagian: [
+          ["Dari: grup RT, diteruskan Pak Hendra"],
+          ["[video 20 detik, wajah mirip Wali Kota, suara agak patah-patah]", "Bisa rekayasa, bisa juga rekaman asli."],
+          ["Tidak ada tanggal dan lokasi rekaman.", "Konteksnya tidak lengkap."],
+          ["Belum ada pernyataan dari kantor Wali Kota."] ],
+        jawaban: "Belum Bisa Dipastikan", lanjut: "bagikan",
+        alasan: "Ada tanda janggal, tapi belum cukup bukti untuk menyebutnya palsu atau asli.",
+        verifikasi: "Tunggu klarifikasi dari akun resmi kantor Wali Kota.",
+        jejak: "Video yang janggal belum tentu palsu. Bukti dulu, tuduhan belakangan." },
+      { adegan: A("ruang", ["dinda"], "ponsel", [
+          ["dinda", "Ada undangan pernikahan digital dari nomor nggak dikenal. Katanya harus pasang aplikasi biar bisa lihat."],
+          ["laras", "Itu dia jebakan terakhirnya. Cepat, periksa!", "goyang"]]),
+        jenis: "Chat WhatsApp",
+        bagian: [
+          ["Dari: nomor tidak dikenal (+62 8XX-XXXX-5566)"],
+          ["Kamu diundang ke pernikahan kami! Lihat undangannya di sini."],
+          ["Pasang dulu aplikasi Undangan-Digital.apk ya.", "Aplikasi di luar toko resmi bisa membobol HP."],
+          ["Izinkan semua akses (pesan, kontak, SMS).", "Meminta izin yang berlebihan."] ],
+        jawaban: "Phishing", lanjut: "data",
+        alasan: "File apk di luar toko aplikasi dipakai untuk membaca pesan dan mencuri kode OTP.",
+        verifikasi: "Tanya langsung pengundang lewat nomor yang kamu kenal. Jangan pasang apk dari chat.",
+        jejak: "Aplikasi palsu mencuri OTP. Itu jalan terakhir Sang Dalang untuk membobol rekening." }
+    ],
+    kesimpulan: { tanya: "Pilih semua pernyataan yang cocok dengan cara kerja Sang Dalang.",
+      opsi: [["Meniru orang yang dipercaya dan meminta korban merahasiakannya", 1],
+             ["Memakai umpan untung besar atau kabar sensasional supaya korban bertindak cepat", 1],
+             ["Membuat pesan rapi dan sopan supaya tampak resmi", 1],
+             ["Selalu meninggalkan salah ketik di mana-mana", 0],
+             ["Tidak pernah meminta uang atau data", 0]] },
+    lapor: ["Semua jejak sudah terkumpul. Langkah pelaporan mana yang tepat?",
+      ["Kumpulkan tangkapan layar, nomor rekening, dan tautan, lalu laporkan ke pihak berwenang dan platform dengan data pribadi ditutup", "Sebar foto dan nama yang dicurigai ke semua grup", "Hapus semua pesan supaya tidak ada bukti"], 0],
+    endingBaik: A("kantor", ["laras", "pipit"], null, [
+      ["laras", "Rekening vendor palsu dibekukan dan halaman penipuan ditutup. Itu berkat laporanmu."],
+      ["pipit", "Sang Dalang kabur! Topengnya jatuh... eh, itu cuma topeng."],
+      ["dalang", "Kalian menang malam ini. Aku cuma satu dari banyak topeng.", "dalang"],
+      ["laras", "Selamat, Inspektur {n}. Kasus ditutup, kewaspadaan jangan.", "petir"]]),
+    endingBuruk: A("kantor", ["laras", "pipit"], null, [
+      ["laras", "Masih ada rekening penipu yang belum terblokir. Buktinya belum lengkap."],
+      ["pipit", "Semangat, Inspektur! Kita periksa jejaknya sekali lagi."]])
+  }
+};
+
+// TOKO SVG
+const TOKOH = {
+  kamu:   { nama: "", kulit: "#f1c9a0", baju: "#c9a56b", kerah: "#f5ead0", topi: "fedora" },
+  pipit:  { nama: "Pipit", kulit: "#e8b98d", baju: "#e4572e", kerah: "#f5ead0", topi: "topi", warna: "#2e86ab", kacamata: true, skala: .86 },
+  ratna:  { nama: "Bu Ratna", kulit: "#e0ac80", baju: "#7fb069", kerah: "#f5ead0", topi: "kerudung", warna: "#f2cc8f" },
+  hendra: { nama: "Pak Hendra", kulit: "#d9a67a", baju: "#8d99ae", kerah: "#f5ead0", topi: "peci", kumis: true },
+  dinda:  { nama: "Dinda", kulit: "#f1c9a0", baju: "#ef8fa5", kerah: "#f5ead0", topi: "panjang", rambut: "#1f1f2b" },
+  laras:  { nama: "Inspektur Laras", kulit: "#e8b98d", baju: "#2b4c7e", kerah: "#f5ead0", topi: "polisi" },
+  dalang: { nama: "Sang Dalang" }
+};
+
+function gambarTokoh(kode) {
+  const t = TOKOH[kode];
+  const G = `stroke="#1b1b1f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+  if (kode === "dalang") {
+    const S = `stroke="#37375a" stroke-width="4" stroke-linejoin="round"`;
+    return `<svg class="sv" viewBox="0 0 130 200" aria-hidden="true">
+      <path d="M14 200 L34 104 Q65 88 96 104 L116 200Z" fill="#0d0d16" ${S}/>
+      <ellipse cx="65" cy="52" rx="42" ry="9" fill="#0d0d16" ${S}/>
+      <path d="M42 50 L46 8 Q65 0 84 8 L88 50Z" fill="#0d0d16" ${S}/>
+      <rect x="44" y="40" width="42" height="7" fill="#d9453b"/>
+      <ellipse cx="65" cy="82" rx="26" ry="29" fill="#0d0d16" ${S}/>
+      <path d="M65 56 Q89 64 89 84 Q86 106 65 110Z" fill="#f5ead0" stroke="#37375a" stroke-width="3"/>
+      <circle class="mata-dl" cx="53" cy="80" r="5" fill="#ffc83d"/><circle cx="77" cy="80" r="5" fill="#0d0d16"/>
+      <path class="mulut" d="M52 98 Q65 105 78 96" stroke="#d9453b" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+  }
+  let belakang = "";
+  if (t.topi === "kerudung") belakang = `<path d="M24 82 Q20 30 60 30 Q100 30 96 82 Q98 116 80 126 L40 126 Q22 116 24 82Z" fill="${t.warna}" ${G}/>`;
+  if (t.topi === "panjang") belakang = `<path d="M28 74 Q24 36 60 36 Q96 36 92 74 L98 130 L22 130Z" fill="${t.rambut}" ${G}/>`;
+  const atas = {
+    fedora: `<ellipse cx="60" cy="50" rx="42" ry="10" fill="#6b4a2b" ${G}/><path d="M36 50 Q36 18 60 18 Q84 18 84 50Z" fill="#7d5835" ${G}/><path d="M37 43 H83 L84 50 H36Z" fill="#d9453b" ${G}/>`,
+    topi: `<path d="M31 62 Q32 34 60 34 Q88 34 89 62Z" fill="${t.warna}" ${G}/><path d="M62 58 Q98 52 104 64 L64 66Z" fill="${t.warna}" ${G}/>`,
+    kerudung: `<path d="M33 66 Q60 36 87 66 Q60 54 33 66Z" fill="${t.warna}" ${G}/>`,
+    peci: `<path d="M36 52 L38 28 H82 L84 52 Q60 44 36 52Z" fill="#1b1b1f" stroke="#1b1b1f" stroke-width="4" stroke-linejoin="round"/><path d="M42 36 H78" stroke="#6b6b7a" stroke-width="2"/>`,
+    panjang: `<path d="M32 70 Q40 38 60 42 Q80 38 88 70 Q76 54 60 58 Q44 54 32 70Z" fill="${t.rambut}" ${G}/>`,
+    polisi: `<path d="M33 54 Q36 24 60 24 Q84 24 87 54Z" fill="#1f3a66" ${G}/><path d="M30 54 H90 L92 61 H28Z" fill="#14264a" ${G}/><circle cx="60" cy="40" r="6" fill="#ffc83d" stroke="#1b1b1f" stroke-width="3"/>`
+  }[t.topi] || "";
+  const lengan = (d, x) => `<path d="${d}" fill="none" stroke="#1b1b1f" stroke-width="15" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${t.baju}" stroke-width="8" stroke-linecap="round"/><circle cx="${x}" cy="178" r="7" fill="${t.kulit}" ${G}/>`;
+  const jeda = (Math.random() * 3).toFixed(1);
+  const kacamata = t.kacamata ? `<circle cx="49" cy="76" r="9" fill="rgba(255,255,255,.35)" stroke="#1b1b1f" stroke-width="3"/><circle cx="71" cy="76" r="9" fill="rgba(255,255,255,.35)" stroke="#1b1b1f" stroke-width="3"/><path d="M58 76 H62" stroke="#1b1b1f" stroke-width="3"/>` : "";
+  const kumis = t.kumis ? `<path d="M48 86 Q60 80 72 86 Q60 92 48 86Z" fill="#2a2a2f"/>` : "";
+  let tambah = "";
+  if (kode === "kamu") tambah = `<path d="M56 118 L64 118 L66 140 L60 147 L54 140Z" fill="#d9453b" ${G}/><path d="M30 162 Q60 170 90 162" fill="none" stroke="#1b1b1f" stroke-width="4"/><circle cx="60" cy="158" r="3" fill="#1b1b1f"/>
+    <g class="kaca"><line x1="96" y1="178" x2="103" y2="162" stroke="#6b4a2b" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="148" r="15" fill="rgba(190,225,255,.5)" stroke="#1b1b1f" stroke-width="4"/><path d="M102 144 Q104 138 111 136" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+  return `<svg class="sv" viewBox="0 0 130 200" aria-hidden="true">
+    ${belakang}
+    <path d="M22 198 L30 120 Q60 104 90 120 L98 198Z" fill="${t.baju}" ${G}/>
+    ${lengan("M31 124 Q14 152 24 176", 24)}${lengan("M89 124 Q106 152 96 176", 96)}
+    <path d="M50 112 L60 134 L70 112Z" fill="${t.kerah}" ${G}/>
+    ${tambah}
+    <circle cx="31" cy="76" r="6" fill="${t.kulit}" ${G}/><circle cx="89" cy="76" r="6" fill="${t.kulit}" ${G}/>
+    <circle cx="60" cy="74" r="29" fill="${t.kulit}" ${G}/>
+    <g class="mata" style="animation-delay:${jeda}s"><ellipse cx="49" cy="76" rx="4" ry="5.5" fill="#1b1b1f"/><ellipse cx="71" cy="76" rx="4" ry="5.5" fill="#1b1b1f"/><circle cx="50.5" cy="74" r="1.5" fill="#fff"/><circle cx="72.5" cy="74" r="1.5" fill="#fff"/></g>
+    ${kacamata}
+    <circle cx="40" cy="86" r="5" fill="#ff8fa0" opacity=".4"/><circle cx="80" cy="86" r="5" fill="#ff8fa0" opacity=".4"/>
+    ${kumis}
+    <path class="mulut" d="M52 90 Q60 97 68 90" stroke="#1b1b1f" stroke-width="3" fill="none" stroke-linecap="round"/>
+    ${atas}</svg>`;
+}
+
+/* ---------- latar adegan ---------- */
+function jendelaKota(x0, y0, kol, bar, seed) {
+  let s = "";
+  for (let r = 0; r < bar; r++) for (let c = 0; c < kol; c++) {
+    if ((r * 7 + c * 3 + seed) % 4 === 0) continue;
+    const kelip = (r + c + seed) % 5 === 0;
+    s += `<rect x="${x0 + c * 11}" y="${y0 + r * 13}" width="6" height="8" fill="#ffd66b"${kelip ? ` class="kl" style="animation-delay:${((r + c) * .37).toFixed(1)}s"` : ""}/>`;
+  }
+  return s;
+}
+const T = `stroke="#1b1b1f" stroke-width="3" stroke-linejoin="round"`;
+const LATAR = {
+  jalan: () => `<svg class="latar" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="gj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1530"/><stop offset="1" stop-color="#34497d"/></linearGradient>
+    <radialGradient id="gl"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs>
+    <rect width="400" height="240" fill="url(#gj)"/><circle cx="345" cy="38" r="18" fill="#fff1bd"/>
+    <g ${T}><rect x="-6" y="84" width="74" height="112" fill="#1a2547"/><rect x="72" y="46" width="62" height="150" fill="#222f5a"/><rect x="138" y="98" width="86" height="98" fill="#18213f"/><rect x="228" y="62" width="66" height="134" fill="#222f5a"/><rect x="298" y="92" width="108" height="104" fill="#1a2547"/></g>
+    ${jendelaKota(6, 96, 5, 7, 1)}${jendelaKota(80, 58, 4, 9, 2)}${jendelaKota(146, 110, 6, 5, 3)}${jendelaKota(236, 74, 4, 8, 4)}${jendelaKota(306, 104, 8, 6, 5)}
+    <text class="neon" x="76" y="42">LENTERA</text>
+    <rect x="0" y="190" width="400" height="50" fill="#26365e" ${T}/><ellipse cx="300" cy="216" rx="64" ry="7" fill="#3b5088" opacity=".7"/>
+    <rect x="186" y="98" width="5" height="94" fill="#1b1b1f"/><circle class="lampu" cx="188" cy="96" r="34" fill="url(#gl)"/><circle cx="188" cy="96" r="7" fill="#ffe27a" ${T}/></svg>`,
+  kantor: () => `<svg class="latar" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+    <defs><radialGradient id="gk"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".8"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs>
+    <rect width="400" height="240" fill="#6b5876"/><rect y="150" width="400" height="90" fill="#5a4863"/><rect y="148" width="400" height="6" fill="#3e3047"/>
+    <rect x="258" y="26" width="112" height="96" fill="#0f1a38" ${T} stroke-width="5"/>
+    ${jendelaKota(268, 40, 8, 3, 2)}
+    ${[0, 1, 2, 3, 4, 5, 6].map(i => `<rect x="258" y="${32 + i * 13}" width="112" height="6" fill="#8d7a9a" ${T}/>`).join("")}
+    <rect x="28" y="34" width="128" height="86" fill="#b9854c" ${T} stroke-width="5"/>
+    <rect x="40" y="46" width="30" height="24" fill="#fff8d6" transform="rotate(-4 55 58)"/><rect x="82" y="44" width="34" height="26" fill="#d6ecff" transform="rotate(3 99 57)"/><rect x="108" y="82" width="36" height="26" fill="#fff8d6" transform="rotate(-2 126 95)"/><rect x="44" y="82" width="30" height="24" fill="#ffd6d6" transform="rotate(5 59 94)"/>
+    <path d="M55 58 L99 57 L126 95 L59 94 Z" fill="none" stroke="#d9453b" stroke-width="2"/>
+    <rect x="-5" y="190" width="410" height="60" fill="#7a5230" ${T}/>
+    <circle class="lampu" cx="70" cy="168" r="44" fill="url(#gk)"/>
+    <rect x="52" y="182" width="30" height="9" fill="#2b2b33" ${T}/><path d="M62 182 L70 152" stroke="#2b2b33" stroke-width="5"/><path d="M52 152 L88 152 L80 170 L62 170Z" fill="#3c8d6e" ${T}/>
+    <rect x="316" y="172" width="24" height="18" rx="3" fill="#f5ead0" ${T}/></svg>`,
+  pasar: () => `<svg class="latar" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#352a5c"/><stop offset="1" stop-color="#e98a5c"/></linearGradient></defs>
+    <rect width="400" height="240" fill="url(#gp)"/>
+    <path d="M0 150 L40 112 L90 144 L150 100 L230 146 L300 108 L360 140 L400 120 V200 H0Z" fill="#2a2347" opacity=".7"/>
+    ${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<rect x="${8 + i * 20}" y="64" width="20" height="34" fill="${i % 2 ? "#f5ead0" : "#d9453b"}" ${T}/>`).join("")}
+    ${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<rect x="${212 + i * 20}" y="64" width="20" height="34" fill="${i % 2 ? "#f5ead0" : "#4a86c9"}" ${T}/>`).join("")}
+    <path d="M0 30 Q100 66 200 36 Q300 8 400 40" fill="none" stroke="#1b1b1f" stroke-width="2"/>
+    ${[20, 80, 140, 200, 260, 320, 380].map((x, i) => `<circle class="kl" style="animation-delay:${i * .6}s" cx="${x}" cy="${36 + Math.round(Math.sin(i) * 12)}" r="6" fill="#ffe27a" ${T}/>`).join("")}
+    <rect x="14" y="136" width="170" height="54" fill="#8a5a3b" ${T}/><rect x="216" y="136" width="170" height="54" fill="#8a5a3b" ${T}/>
+    ${[30, 54, 78, 102, 126, 150].map((x, i) => `<circle cx="${x}" cy="130" r="9" fill="${["#e4572e", "#7fb069", "#ffc83d"][i % 3]}" ${T}/>`).join("")}
+    ${[232, 258, 284, 310, 336, 362].map((x, i) => `<circle cx="${x}" cy="130" r="9" fill="${["#ffc83d", "#e4572e", "#8160b5"][i % 3]}" ${T}/>`).join("")}
+    <rect x="0" y="190" width="400" height="50" fill="#4a3a44" ${T}/></svg>`,
+  ruang: () => `<svg class="latar" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+    <defs><radialGradient id="gr"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs>
+    <rect width="400" height="240" fill="#3d5a73"/>
+    ${Array.from({ length: 17 }, (_, i) => `<rect x="${i * 25}" y="0" width="12" height="190" fill="#43637d"/>`).join("")}
+    <rect y="186" width="400" height="54" fill="#8a5a3b" ${T}/>
+    ${[0, 1, 2, 3, 4].map(i => `<path d="M${i * 90} 186 L${i * 90 - 30} 240" stroke="#6b4429" stroke-width="2"/>`).join("")}
+    <rect x="24" y="34" width="86" height="80" fill="#0f1a38" ${T} stroke-width="5"/><circle cx="90" cy="54" r="9" fill="#fff1bd"/>
+    <path d="M18 28 Q40 72 20 120 H44 Q56 70 46 28Z" fill="#c4553f" ${T}/><path d="M116 28 Q94 72 114 120 H90 Q78 70 88 28Z" fill="#c4553f" ${T}/>
+    <rect x="170" y="40" width="54" height="42" fill="#e6d4a8" ${T}/><path d="M176 74 L192 56 L204 68 L212 60 L220 74Z" fill="#7fb069"/>
+    <rect x="236" y="48" width="30" height="34" fill="#e6d4a8" ${T}/><circle cx="251" cy="65" r="8" fill="#d9453b"/>
+    <circle class="lampu" cx="320" cy="110" r="60" fill="url(#gr)"/><rect x="318" y="118" width="5" height="70" fill="#1b1b1f"/><path d="M302 96 L340 96 L332 120 L310 120Z" fill="#ffd66b" ${T}/>
+    <path d="M364 186 L368 156 H392 L396 186Z" fill="#c4553f" ${T}/><path d="M380 156 Q360 120 352 128 Q366 134 380 156 Q394 118 410 124 Q396 136 380 156Z" fill="#37a872" ${T}/></svg>`
+};
+const DALAM = ["kantor", "ruang"];
+const PROP = {
+  ponsel: `<svg viewBox="0 0 60 60"><rect x="16" y="3" width="28" height="54" rx="6" fill="#1b1b1f" stroke="#fff" stroke-width="2"/><rect class="layarhp" x="20" y="10" width="20" height="38" rx="2" fill="#7be0ff"/><path d="M23 18h14M23 24h10M23 30h14" stroke="#1b1b1f" stroke-width="2.5" stroke-linecap="round"/><circle cx="30" cy="52" r="2" fill="#fff"/></svg>`,
+  surat: `<svg viewBox="0 0 60 60"><rect x="5" y="14" width="50" height="34" fill="#f5ead0" stroke="#1b1b1f" stroke-width="3"/><path d="M5 14 L30 34 L55 14" fill="none" stroke="#1b1b1f" stroke-width="3" stroke-linejoin="round"/><circle cx="46" cy="14" r="8" fill="#d9453b" stroke="#1b1b1f" stroke-width="2"/><path d="M46 10v5M46 17v1" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  kertas: `<svg viewBox="0 0 60 60"><path d="M12 4h30l8 8v44H12Z" fill="#f5ead0" stroke="#1b1b1f" stroke-width="3" stroke-linejoin="round"/><path d="M19 22h24M19 30h24M19 38h16" stroke="#1b1b1f" stroke-width="2.5" stroke-linecap="round"/><path d="M19 14h12" stroke="#d9453b" stroke-width="4" stroke-linecap="round"/></svg>`,
+  paket: `<svg viewBox="0 0 60 60"><path d="M6 20 L30 8 L54 20 V46 L30 56 L6 46Z" fill="#c8924f" stroke="#1b1b1f" stroke-width="3" stroke-linejoin="round"/><path d="M6 20 L30 32 L54 20M30 32V56" fill="none" stroke="#1b1b1f" stroke-width="3"/><path d="M18 14 L42 26" stroke="#f5ead0" stroke-width="5"/></svg>`
+};
+
+//VARIABEL DAN PENYIMPANANNYA 
+const layar = document.getElementById("layar");
+let lv, nomor, skor, ditandai, dibantu, kacaSisa, kacaKasus, catatan, jawabanPemain, jejak, pilihKes;
+let namaPemain = "Detektif";
+try { namaPemain = localStorage.getItem("lentera_nama") || "Detektif"; } catch (e) {}
+const kurangGerak = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ganti = t => t.replace(/\{n\}/g, namaPemain);
+
+function baca() {
+  try { const d = JSON.parse(localStorage.getItem("lentera_data")); if (d && d.terbaik) return d; } catch (e) {}
+  return { terbaik: {}, lencana: [] };
+}
+function simpan(d) { try { localStorage.setItem("lentera_data", JSON.stringify(d)); } catch (e) {} }
+function totalPoin(d) { return Object.values(d.terbaik).reduce((a, b) => a + b, 0); }
+function pangkat(p) { return p >= 320 ? "Inspektur Kota Lentera" : p >= 150 ? "Detektif Muda" : "Murid Detektif"; }
+function acak(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function toast(t) { const e = document.getElementById("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.w); toast.w = setTimeout(() => e.classList.remove("on"), 2200); }
+
+function tampil(html) {
+  clearInterval(ketik.t);
+  layar.innerHTML = html;
+  layar.classList.remove("iris"); void layar.offsetWidth; layar.classList.add("iris");
+  [...layar.children].forEach((e, i) => {
+    if (e.classList.contains("panggung")) return;
+    e.classList.add("st"); e.style.animationDelay = Math.min(i, 10) * 0.06 + "s";
+  });
+  clearTimeout(tampil.w);
+  tampil.w = setTimeout(() => [...layar.children].forEach(e => { if (getComputedStyle(e).opacity === "0") { e.style.animation = "none"; e.style.opacity = "1"; } }), 2500);
+  window.scrollTo(0, 0);
+}
+function ketik() {}   // cuma tempat menaruh timer mesin ketik (ketik.t)
+
+//TEMPLATE SUARA DARI GOOGLE
+let ctx = null, suaraAktif = true;
+try { suaraAktif = localStorage.getItem("lentera_suara") !== "off"; } catch (e) {}
+function audio() {
+  if (!suaraAktif) return null;
+  try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); return ctx; }
+  catch (e) { return null; }
+}
+function nada(f, d, tipe = "sine", mulai = 0, vol = 0.1, ke) {
+  const c = audio(); if (!c) return;
+  const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + mulai;
+  o.type = tipe; o.frequency.setValueAtTime(f, t0);
+  if (ke) o.frequency.exponentialRampToValueAtTime(ke, t0 + d);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+  o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + d + 0.02);
+}
+function desis(d, vol = 0.08, mulai = 0, lp = 1800) {
+  const c = audio(); if (!c) return;
+  const n = Math.floor(c.sampleRate * d), buf = c.createBuffer(1, n, c.sampleRate), x = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = c.createBufferSource(), g = c.createGain(), f = c.createBiquadFilter();
+  f.type = "lowpass"; f.frequency.value = lp; g.gain.value = vol; s.buffer = buf;
+  s.connect(f); f.connect(g); g.connect(c.destination); s.start(c.currentTime + mulai);
+}
+const BUNYI = {
+  klik: () => nada(520, .06, "triangle", 0, .06),
+  ketik: () => nada(900 + Math.random() * 200, .025, "square", 0, .015),
+  tandai: () => desis(.12, .05, 0, 4000),
+  lepas: () => nada(380, .08, "triangle", 0, .05),
+  stempel: () => { nada(110, .22, "sine", 0, .28, 45); desis(.14, .14, 0, 900); },
+  tepuk: () => { desis(.08, .22, 0, 3500); nada(180, .08, "square", 0, .07); },
+  petir: () => { desis(.9, .22, 0, 500); nada(70, .8, "sine", 0, .15, 30); },
+  kaca: () => nada(700, .25, "sine", 0, .07, 1100),
+  benar: () => [523, 659, 784, 1047].forEach((f, i) => nada(f, .18, "triangle", .05 + i * .09, .09)),
+  salah: () => nada(220, .3, "sawtooth", .05, .06, 110),
+  ragu: () => { nada(440, .12, "sine", .05, .08); nada(392, .18, "sine", .17, .08); },
+  bocor: () => [0, .18, .36].forEach(s => { nada(880, .12, "square", .05 + s, .04); nada(660, .12, "square", .14 + s, .04); }),
+  baik: () => [392, 523, 659, 784, 1047, 1319].forEach((f, i) => nada(f, .3, "triangle", i * .11, .09)),
+  buruk: () => [330, 294, 262].forEach((f, i) => nada(f, .35, "sine", i * .2, .08))
+};
+function bunyi(n) { try { BUNYI[n](); } catch (e) {} }
+function getar(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
+function tombolSuara() {
+  const b = document.getElementById("suara");
+  const a = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/>';
+  b.innerHTML = a + (suaraAktif ? '<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>' : '<path d="M17 9l5 6M22 9l-5 6"/></svg>');
+  b.setAttribute("aria-pressed", suaraAktif); b.title = suaraAktif ? "Suara nyala" : "Suara mati";
+}
+function ubahSuara() {
+  suaraAktif = !suaraAktif;
+  try { localStorage.setItem("lentera_suara", suaraAktif ? "on" : "off"); } catch (e) {}
+  tombolSuara(); bunyi("klik");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (b && b.id !== "suara" && !b.classList.contains("bg")) bunyi("klik");
+});
+function petirGlobal() {
+  const k = document.getElementById("kilat"); k.classList.remove("nyala"); void k.offsetWidth; k.classList.add("nyala"); bunyi("petir");
+}
+
+//TEMPLATE LATAR KOTA 
+function buatLatar() {
+  const l = document.getElementById("latar");
+  const gd = [[0, 60, 150], [55, 48, 108], [100, 70, 176], [165, 50, 120], [210, 64, 160], [270, 52, 104], [320, 70, 188], [385, 50, 128], [430, 60, 150]];
+  let s = `<svg viewBox="0 0 490 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">`;
+  gd.forEach(([x, w, h], i) => {
+    s += `<rect x="${x}" y="${200 - h}" width="${w}" height="${h}" fill="${i % 2 ? "#141f3d" : "#0f1830"}"/>`;
+    for (let r = 0; r < Math.floor(h / 18) - 1; r++) for (let c = 0; c < Math.floor(w / 14); c++) {
+      if ((r * 5 + c * 3 + i) % 3) continue;
+      s += `<rect x="${x + 6 + c * 14}" y="${210 - h + r * 18}" width="6" height="8" fill="#ffd66b" opacity=".85"${(r + c + i) % 4 === 0 ? ` class="kl" style="animation-delay:${(r * .7 + c * .3).toFixed(1)}s"` : ""}/>`;
+    }
+  });
+  s += `<text class="neon" x="106" y="60">LENTERA</text></svg>`;
+  l.insertAdjacentHTML("beforeend", s);
+  for (let i = 0; i < 36; i++) l.insertAdjacentHTML("beforeend", `<i class="bintang" style="left:${Math.random() * 100}%;top:${Math.random() * 38}%;animation-delay:${(Math.random() * 3).toFixed(1)}s"></i>`);
+  [[12, 50], [28, 70], [20, 95]].forEach(([top, dur], i) => l.insertAdjacentHTML("beforeend", `<i class="awan" style="top:${top}%;width:${100 + i * 30}px;animation-duration:${dur}s;animation-delay:-${i * 22}s"></i>`));
+}
+
+//PANGGUNG DAN KARTUNNYA
+function adegan(a, selesai) {
+  const semua = ["kamu", ...a.tokoh], n = semua.length;
+  const pos = n === 2 ? [8, 60] : [3, 36, 69], lebar = n === 2 ? 31 : 28;
+  const orang = semua.map((k, i) =>
+    `<div class="tokoh ${i ? "dr" : "kr"}" data-k="${k}" style="left:${pos[i]}%;width:${lebar}%;--d:${(.3 + i * .22).toFixed(2)}s;--sk:${TOKOH[k].skala || 1}">
+       <div class="badan ${i ? "balik" : ""}">${gambarTokoh(k)}</div><div class="tanda"></div></div>`).join("");
+  tampil(`
+    <div class="panggung ${DALAM.includes(a.set) ? "dalam" : ""}" id="pg">
+      <div class="isi" id="isi">${LATAR[a.set]()}<div class="hujan"></div>${orang}
+        ${a.prop ? `<div class="prop">${PROP[a.prop]}</div>` : ""}
+        <div class="dj" id="dj">${gambarTokoh("dalang")}</div></div>
+      <div class="flash" id="fl"></div><i class="bt"></i><i class="bb"></i>
+    </div>
+    <div class="teksbox" id="tb"><span class="nama" id="nm"></span><p id="tk"></p><span class="lanjut">▼</span></div>
+    <button class="lewat" id="lw">Lewati adegan »</button>`);
+  const pg = document.getElementById("pg"), isi = document.getElementById("isi"), dj = document.getElementById("dj");
+  const tb = document.getElementById("tb"), tk = document.getElementById("tk"), nm = document.getElementById("nm");
+  let i = -1, sedang = false, teks = "";
+
+  function selesaiKetik() { clearInterval(ketik.t); tk.textContent = teks; sedang = false; tb.classList.add("tamat"); }
+  function baris() {
+    i++;
+    if (i >= a.dialog.length) { clearInterval(ketik.t); return selesai(); }
+    const [s, t0, ef] = a.dialog[i];
+    teks = ganti(t0);
+    nm.textContent = s === "kamu" ? namaPemain : TOKOH[s].nama;
+    pg.querySelectorAll(".tokoh").forEach(e => { const b = e.dataset.k === s; e.classList.toggle("bicara", b); e.classList.toggle("redup", !b); });
+    dj.classList.toggle("bicara", s === "dalang");
+    if (s === "dalang" || ef === "dalang") dj.classList.add("tampak");
+    const pembicara = pg.querySelector(`.tokoh[data-k="${s}"] .tanda`);
+    if (pembicara && /[?!]$/.test(teks)) { pembicara.textContent = teks.slice(-1); pembicara.classList.remove("on"); void pembicara.offsetWidth; pembicara.classList.add("on"); }
+    if (ef === "petir") { const f = document.getElementById("fl"); f.classList.remove("on"); void f.offsetWidth; f.classList.add("on"); petirGlobal(); }
+    if (ef === "goyang") { isi.classList.remove("getar"); void isi.offsetWidth; isi.classList.add("getar"); getar(80); }
+    tk.textContent = ""; tb.classList.remove("tamat"); sedang = true;
+    if (kurangGerak) return selesaiKetik();
+    let j = 0;
+    ketik.t = setInterval(() => {
+      tk.textContent = teks.slice(0, ++j);
+      if (j % 3 === 0) bunyi("ketik");
+      if (j >= teks.length) selesaiKetik();
+    }, 22);
+  }
+  const maju = () => (sedang ? selesaiKetik() : baris());
+  pg.addEventListener("click", maju);
+  tb.addEventListener("click", maju);
+  document.getElementById("lw").addEventListener("click", () => { clearInterval(ketik.t); selesai(); });
+  setTimeout(baris, 700);   // kasih waktu tokoh masuk dulu
+}
+
+//JUDUL DAN CARA MAIN
+function layarJudul() {
+  tampil(`
+    <div class="judul">
+      <div class="sorot"><i></i><i></i></div>
+      <div class="hero">${gambarTokoh("kamu")}</div>
+      <h1 class="logo"><small>DETEKTIF</small>KOTA LENTERA</h1>
+      <p class="sub">Kasus Hoaks dan Phishing</p>
+    </div>
+    <div class="berkas">
+      <label for="nama">Nama detektif:</label>
+      <input id="nama" maxlength="16" autocomplete="off" placeholder="Nama panggilanmu" value="${namaPemain === "Detektif" ? "" : esc(namaPemain)}" onkeydown="if(event.key==='Enter')simpanNama()">
+      <button class="btn" onclick="simpanNama()">BUKA BERKAS KASUS</button>
+    </div>
+    <p class="redup tengah">Tanpa login. Nama dan skor hanya tersimpan di perangkatmu. Semua kejadian di game ini karangan.</p>`);
+}
+function simpanNama() {
+  namaPemain = (document.getElementById("nama").value || "").trim().slice(0, 16) || "Detektif";
+  try { localStorage.setItem("lentera_nama", namaPemain); } catch (e) {}
+  layarMenu();
+}
+function layarMenu() {
+  const d = baca(), p = totalPoin(d);
+  const folder = URUTAN.map((k, i) => {
+    const L = CERITA[k], s = d.terbaik[k];
+    return `<button class="folder" style="--w:${L.warna};animation-delay:${i * .12}s" onclick="mulaiLevel('${k}')">
+      <span class="tab">KASUS ${i + 1}</span><b>${L.judul}</b><small>Pangkat: ${L.pangkat} · ${L.kasus.length} bukti</small>
+      ${s != null ? `<i class="cap-kecil">SELESAI ${s}</i>` : ""}</button>`;
+  }).join("");
+  tampil(`
+    <h2>Papan Kasus</h2>
+    <p>Halo, ${esc(namaPemain)}. Pilih berkas yang mau kamu buka.</p>
+    ${folder}
+    <button class="btn abu" onclick="layarCara()">Cara bermain dan istilah</button>
+    <div class="gelap"><b>${pangkat(p)}</b> · ${p} poin<div>${d.lencana.length ? d.lencana.map(l => `<span class="lcn">${l}</span>`).join("") : '<span class="redup">Lencana: belum ada</span>'}</div></div>`);
+}
+function istilahHTML() {
+  return `<ul class="istilah">
+    <li><b>Asli</b>: benar dan dari sumber resmi.</li>
+    <li><b>Hoaks</b>: kabar palsu yang minta disebarkan.</li>
+    <li><b>Phishing</b>: jebakan supaya kamu memberi data atau uang.</li>
+    <li><b>Belum Bisa Dipastikan</b>: belum ada bukti. Tahan dulu dan cek.</li></ul>
+    <p>Hoaks menipu pikiranmu. Phishing menipu supaya kamu memberi data atau uang.</p>`;
+}
+function layarCara() {
+  tampil(`<h2>Cara Bermain</h2>
+    <div class="berkas">
+      <div class="langkah"><span>1</span><div>Tonton adegannya, ketuk layar untuk lanjut.</div></div>
+      <div class="langkah"><span>2</span><div>Buka bukti, ketuk bagian yang mencurigakan.</div></div>
+      <div class="demo"><div class="gel">Kirim kode OTP-mu sekarang. <i class="cekk">✕</i></div></div>
+      <div class="langkah"><span>3</span><div>Cap vonismu, lalu pilih tindakan.</div></div>
+      <div class="langkah"><span>4</span><div>Kumpulkan jejak di papan bukti, lalu tangkap dalangnya.</div></div>
+      <p class="redup" style="color:#5a4d33">Kaca pembesar bisa menyorot satu bagian janggal, tapi jumlahnya terbatas dan mengurangi poin petunjuk.</p>
+    </div>
+    <div class="berkas"><h3>Apa bedanya?</h3>${istilahHTML()}</div>
+    <button class="btn" onclick="layarMenu()">MENGERTI</button>`);
+}
+
+//ALUR LEVEL
+function mulaiLevel(k) {
+  lv = k; nomor = 0; skor = 0; jejak = []; kacaSisa = CERITA[k].kaca;
+  catatan = { benar: 0, terlewat: 0, salahSebar: 0, bocor: 0, ragu: 0, kes: 0, lapor: 0, kaca: 0 };
+  const L = CERITA[k], no = URUTAN.indexOf(k) + 1;
+  tampil(`
+    <div class="clap"><svg viewBox="0 0 300 220" aria-hidden="true">
+      <rect x="20" y="78" width="260" height="128" fill="#1b1b1f" stroke="#f5ead0" stroke-width="3"/>
+      <g fill="#f5ead0" font-family="Special Elite,Courier New,monospace">
+        <text x="34" y="106" font-size="13">KASUS</text><text x="34" y="132" font-size="22" font-weight="700">${L.judul}</text>
+        <text x="34" y="164" font-size="13">PANGKAT: ${L.pangkat.toUpperCase()}</text><text x="34" y="190" font-size="13">ADEGAN: ${no} / ${URUTAN.length}</text></g>
+      <g class="stik"><rect x="20" y="48" width="260" height="30" fill="#1b1b1f" stroke="#f5ead0" stroke-width="3"/>
+        ${[0, 1, 2, 3, 4, 5].map(i => `<polygon points="${34 + i * 44},48 ${54 + i * 44},48 ${42 + i * 44},78 ${22 + i * 44},78" fill="#f5ead0"/>`).join("")}</g>
+    </svg></div>
+    <button class="btn" onclick="mulaiAdegan()">AKSI!</button>`);
+  setTimeout(() => bunyi("tepuk"), 900);
+}
+function mulaiAdegan() { adegan(CERITA[lv].pembuka, mulaiKasus); }
+function mulaiKasus() { adegan(CERITA[lv].kasus[nomor].adegan, layarBukti); }
+
+function tipeBukti(j) {
+  return /Email/.test(j) ? "email" : /SMS/.test(j) ? "sms" : /Berita|Artikel|Pengumuman/.test(j) ? "berita" : /Chat|Pesan/.test(j) ? "chat" : "medsos";
+}
+const IKON_KACA = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>';
+
+function layarBukti() {
+  const L = CERITA[lv], k = L.kasus[nomor], tot = L.kasus.length;
+  ditandai = []; dibantu = []; kacaKasus = 0;
+  const jml = k.bagian.filter(b => b[1]).length;
+  const bantuan = L.bantuan === "jumlah" ? (jml ? `Bantuan: ada ${jml} bagian mencurigakan.` : "Bantuan: bisa jadi tidak ada yang janggal.")
+    : L.bantuan === "arah" ? "Arahan: periksa pengirim, sumber, desakan, dan permintaan."
+    : "Tanpa bantuan. Bisa jadi semuanya wajar.";
+  const bagian = k.bagian.map((b, i) => `<button class="bg" aria-pressed="false" onclick="tandai(this,${i})">${b[0]}</button>`).join("");
+  const vonis = [["Asli", "benar dan resmi", "var(--hijau)", -2], ["Hoaks", "kabar palsu", "var(--merah)", 1.5], ["Phishing", "jebakan data atau uang", "var(--ungu)", 2], ["Belum Bisa Dipastikan", "belum ada bukti", "var(--biru)", -1.5]];
+  tampil(`
+    <div class="strip" aria-label="Bukti ${nomor + 1} dari ${tot}">${Array.from({ length: tot }, (_, i) => `<i class="${i < nomor ? "s" : i === nomor ? "n" : ""}"></i>`).join("")}</div>
+    <div class="info"><span>Skor ${skor}</span><button class="kacabtn" id="kb" onclick="pakaiKaca()" ${kacaSisa ? "" : "disabled"}>${IKON_KACA} Kaca pembesar (${kacaSisa})</button></div>
+    <div class="berkas bukti t-${tipeBukti(k.jenis)}"><span class="tag">BUKTI ${nomor + 1} · ${k.jenis.toUpperCase()}</span>${bagian}</div>
+    <p class="redup">${bantuan}</p>
+    <div class="langkah"><span>2</span><div>Cap vonismu</div></div>
+    <div class="vonis">${vonis.map(v => `<button class="cap-v" style="--c:${v[2]};--r:${v[3]}deg" onclick="jawab('${v[0]}')">${v[0].replace("Belum Bisa Dipastikan", "Belum Pasti")}<small>${v[1]}</small></button>`).join("")}</div>
+    <details class="berkas"><summary>Bingung bedanya?</summary>${istilahHTML()}</details>`);
+}
+function tandai(tombol, i) {
+  const on = tombol.classList.toggle("ditandai");
+  tombol.setAttribute("aria-pressed", on);
+  tombol.classList.remove("sorot-k");
+  if (on) ditandai.push(i); else ditandai = ditandai.filter(x => x !== i);
+  bunyi(on ? "tandai" : "lepas");
+}
+function pakaiKaca() {
+  if (kacaSisa <= 0) return;
+  const k = CERITA[lv].kasus[nomor];
+  kacaSisa--; kacaKasus++; catatan.kaca++; bunyi("kaca");
+  const tombolKaca = document.getElementById("kb");
+  tombolKaca.innerHTML = IKON_KACA + ` Kaca pembesar (${kacaSisa})`; tombolKaca.disabled = kacaSisa === 0;
+  const idx = k.bagian.findIndex((b, i) => b[1] && !ditandai.includes(i) && !dibantu.includes(i));
+  if (idx < 0) return toast("Kaca pembesar tidak menemukan bagian janggal lagi.");
+  dibantu.push(idx);
+  const el = layar.querySelectorAll(".bg")[idx];
+  el.classList.add("sorot-k"); el.scrollIntoView({ block: "center", behavior: kurangGerak ? "auto" : "smooth" });
+}
+
+function jawab(pilihan) {
+  jawabanPemain = pilihan;
+  const k = CERITA[lv].kasus[nomor];
+  if (k.lanjut === "bagikan") {
+    tampil(`<h2>Teruskan ke grup?</h2>
+      <div class="berkas"><p>Teman-temanmu mungkin ingin tahu soal pesan tadi. Mau kamu teruskan?</p></div>
+      <button class="pil" onclick="putuskan('bagikan')"><b>Teruskan</b> ke grup</button>
+      <button class="pil" onclick="putuskan('tahan')"><b>Tahan dulu</b>, jangan diteruskan</button>`);
+  } else if (k.lanjut === "uang") {
+    tampil(`<h2>Soal Uang</h2>
+      <div class="berkas"><p>Pesan itu menyuruhmu membayar atau mentransfer. Apa yang kamu lakukan? Semua angka di bawah cuma contoh.</p></div>
+      <button class="pil" onclick="putuskan('bocor')">Transfer dulu Rp500.000 (contoh), urusan belakangan</button>
+      <button class="pil" onclick="putuskan('bocor')">Scan kode QR yang dikirimkan</button>
+      <button class="pil" onclick="putuskan('bocor')">Klik tautan lalu bayar lewat halaman itu</button>
+      <button class="pil" onclick="putuskan('aman')"><b>Tidak membayar dulu</b>, cek kebenarannya</button>`);
+  } else {
+    tampil(`<h2>Soal Data Pribadi</h2>
+      <div class="berkas"><p>Pesan itu meminta tindakan darimu. Apa yang kamu berikan? Semua data di bawah cuma contoh.</p></div>
+      <button class="pil" onclick="putuskan('bocor')">Kata sandi: contoh123</button>
+      <button class="pil" onclick="putuskan('bocor')">Kode OTP: 000000</button>
+      <button class="pil" onclick="putuskan('bocor')">Foto KTP contoh dan nomor rekening 0000-0000</button>
+      <button class="pil" onclick="putuskan('bocor')">Klik tautan lalu isi formulirnya</button>
+      <button class="pil" onclick="putuskan('aman')"><b>Tidak memberikan apa pun</b></button>`);
+  }
+}
+
+function putuskan(aksi) {
+  const L = CERITA[lv], k = L.kasus[nomor], tepat = jawabanPemain === k.jawaban;
+  let pN = 0, pP = 0, pA = 0, lewat = 0;
+  if (tepat) { pN = 10; catatan.benar++; if (k.jawaban === "Belum Bisa Dipastikan") catatan.ragu++; }
+  else if (jawabanPemain === "Belum Bisa Dipastikan") pN = 3;
+  const ulasan = k.bagian.map((b, i) => {
+    const d = ditandai.includes(i);
+    if (b[1] && d) { pP += 2; return ["ok", "Tepat kamu tandai", b]; }
+    if (b[1]) { lewat++; return ["lewat", "Terlewat", b]; }
+    if (d) { pP -= 1; return ["salah", "Kamu tandai, padahal wajar", b]; }
+    return ["aman", "Wajar", b];
+  });
+  pP = Math.max(0, pP - kacaKasus);
+  catatan.terlewat += lewat;
+  let dampak, pilihanmu;
+  if (aksi === "bocor") {
+    catatan.bocor++; pilihanmu = k.lanjut === "uang" ? "mengirim uang contoh" : "memberikan data contoh";
+    dampak = k.lanjut === "uang" ? "Kalau ini nyata, uangmu sudah pindah ke rekening penipu dan sulit kembali. Berhenti dan cek dulu."
+      : "Kalau ini nyata, datamu bisa dipakai untuk mengambil alih akunmu. Berhenti dan cek dulu.";
+  } else if (aksi === "aman") {
+    pA = 5; pilihanmu = k.lanjut === "uang" ? "tidak membayar dulu" : "tidak memberikan apa pun"; dampak = "Aman. Uang dan datamu tetap di tanganmu.";
+  } else if (aksi === "bagikan") {
+    pilihanmu = "meneruskan pesan";
+    if (k.jawaban === "Asli" && !k.pribadi) { pA = 5; dampak = "Teman-temanmu dapat info yang bermanfaat."; }
+    else if (k.pribadi) dampak = "Pesan ini soal pesananmu sendiri, jadi tidak perlu diteruskan.";
+    else { catatan.salahSebar++; dampak = "Pesan yang belum tentu benar ikut menyebar dan bisa merugikan orang lain."; }
+  } else {
+    pilihanmu = "menahan pesan dulu";
+    if (k.jawaban === "Asli" && !k.pribadi) { pA = 2; dampak = "Hati-hati itu bagus. Setelah dicek, info ini aman dibagikan."; }
+    else { pA = 5; dampak = "Kamu mencegah penyebaran yang tidak perlu."; }
+  }
+  const total = pN + pP + pA;
+  skor += total; jejak.push({ judul: k.jenis, teks: k.jejak });
+  const terakhir = nomor === L.kasus.length - 1;
+  const bar = (l, v) => `<div class="baris"><span>${l}</span><b>+${v}</b></div>`;
+  const ikon = { ok: "✓", lewat: "!", salah: "✕", aman: "•" };
+  tampil(`
+    <div class="tengah"><div class="stempel ${tepat ? "ok" : "no"}">${tepat ? "TERBUKTI!" : "MELESET!"}</div></div>
+    <h2>Jawabannya: ${k.jawaban}</h2>
+    ${tepat ? "" : `<p class="redup">Vonismu tadi: ${jawabanPemain}</p>`}
+    <div class="skor">+<span id="pt">0</span> poin</div>
+    <details class="berkas"><summary>Rincian poin</summary>${bar("Vonis", pN)}${bar("Petunjuk", pP)}${bar("Tindakan", pA)}</details>
+    <div class="berkas"><h3>Alasan</h3><p>${k.alasan}</p><h3>Cara mengeceknya</h3><p>${k.verifikasi}</p></div>
+    <div class="berkas"><h3>Petunjuk di pesan</h3>
+      ${ulasan.map((u, i) => `<div class="ulas ${u[0]}" style="animation-delay:${i * .1}s"><span class="ik">${ikon[u[0]]}</span><div><b>${u[2][0]}</b><br><small>${u[1]}${u[2][1] ? ": " + u[2][1] : ""}</small></div></div>`).join("")}</div>
+    <div class="berkas"><h3>Tindakanmu</h3><p><b>Kamu ${pilihanmu}.</b> ${dampak}</p></div>
+    <div class="tengah"><div class="polaroid"><b>JEJAK BARU</b><br>${k.jejak}</div></div>
+    <button class="btn" onclick="berikutnya()">${terakhir ? "KE PAPAN BUKTI" : "BUKTI BERIKUTNYA"}</button>`);
+  // bunyi dan efek tunggu sebentar supaya pas dengan stempel
+  setTimeout(() => {
+    bunyi("stempel");
+    if (aksi === "bocor") { bunyi("bocor"); getar([80, 60, 80]); } else bunyi(tepat ? "benar" : jawabanPemain === "Belum Bisa Dipastikan" ? "ragu" : "salah");
+    if (!tepat) { layar.classList.remove("getar"); void layar.offsetWidth; layar.classList.add("getar"); getar(60); }
+    else if (aksi !== "bocor") konfeti(26);
+  }, 330);
+  hitung("pt", total);
+}
+function hitung(id, n) {
+  const e = document.getElementById(id); if (!e) return;
+  let t = 0; (function f() { t++; e.textContent = Math.round(n * Math.min(1, t / 40)); if (t < 40) requestAnimationFrame(f); })();
+}
+function berikutnya() {
+  nomor++;
+  if (nomor < CERITA[lv].kasus.length) mulaiKasus(); else layarPapan();
+}
+
+//PAPAN BUKTI,KESIMPULAN ALUR,ENDING,LAPORAN
+function layarPapan() {
+  const sudut = [-2, 1.5, -1, 2, -1.8, 1];
+  tampil(`<h2>Papan Bukti</h2>
+    <p>Semua jejak sudah ditempel. Lihat benang merahnya.</p>
+    <div class="papan"><i class="tali"></i>
+      ${jejak.map((j, i) => `<div class="catat" style="--r:${sudut[i % 6]}deg;--d:${(.3 + i * .35).toFixed(2)}s"><b>${j.judul}</b>${j.teks}</div>`).join("")}
+      <div class="misteri"><svg viewBox="0 0 130 200">${gambarTokoh("dalang").replace(/<svg[^>]*>|<\/svg>/g, "")}</svg>Siapa dalangnya?</div>
+    </div>
+    <button class="btn" onclick="layarKesimpulan()">SUSUN KESIMPULAN</button>`);
+}
+function layarKesimpulan() {
+  const q = CERITA[lv].kesimpulan;
+  pilihKes = [];
+  const urut = acak(q.opsi.map((_, i) => i));
+  tampil(`<h2>Kesimpulan</h2><p>${q.tanya}</p>
+    ${urut.map(i => `<button class="pil cek" aria-pressed="false" onclick="togel(this,${i})"><span class="kotak"></span><span>${q.opsi[i][0]}</span></button>`).join("")}
+    <button class="btn" onclick="periksaKes()">TUTUP BERKAS</button>`);
+}
+function togel(b, i) {
+  const on = b.classList.toggle("on"); b.setAttribute("aria-pressed", on);
+  if (on) pilihKes.push(i); else pilihKes = pilihKes.filter(x => x !== i);
+}
+function periksaKes() {
+  if (!pilihKes.length) return toast("Pilih dulu minimal satu pernyataan.");
+  const q = CERITA[lv].kesimpulan;
+  const benar = q.opsi.every((o, i) => !!o[1] === pilihKes.includes(i));
+  if (benar) { skor += 10; catatan.kes = 1; }
+  tampil(`<div class="tengah"><div class="stempel ${benar ? "ok" : "no"}">${benar ? "TERBUKTI!" : "MELESET!"}</div></div>
+    <h2>${benar ? "Kesimpulanmu tepat" : "Belum tepat"}</h2>
+    <div class="berkas"><h3>Yang benar</h3><ul>${q.opsi.filter(o => o[1]).map(o => `<li>${o[0]}</li>`).join("")}</ul></div>
+    <button class="btn" onclick="layarLapor()">LANJUT KE LAPORAN</button>`);
+  setTimeout(() => { bunyi("stempel"); bunyi(benar ? "benar" : "salah"); if (benar) konfeti(26); }, 330);
+}
+function layarLapor() {
+  const [tanya, opsi] = CERITA[lv].lapor;
+  const urut = acak(opsi.map((_, i) => i));
+  tampil(`<h2>Laporan Akhir</h2><p>${tanya}</p>
+    ${urut.map(i => `<button class="pil" onclick="jawabLapor(${i})">${opsi[i]}</button>`).join("")}`);
+}
+function jawabLapor(i) {
+  const [, opsi, benar] = CERITA[lv].lapor, ok = i === benar;
+  if (ok) { skor += 10; catatan.lapor = 1; }
+  tampil(`<div class="tengah"><div class="stempel ${ok ? "ok" : "no"}">${ok ? "TERBUKTI!" : "MELESET!"}</div></div>
+    <h2>${ok ? "Laporan yang tepat" : "Belum tepat"}</h2>
+    <div class="berkas"><p>Jawaban yang benar: <b>${opsi[benar]}</b></p></div>
+    <button class="btn" onclick="layarEnding()">LIHAT ENDING</button>`);
+  setTimeout(() => { bunyi("stempel"); bunyi(ok ? "benar" : "salah"); }, 330);
+}
+function layarEnding() {
+  const L = CERITA[lv];
+  const berhasil = catatan.benar >= L.kasus.length - 1 && catatan.kes && catatan.lapor && catatan.bocor === 0;
+  layarEnding.baik = berhasil;
+  adegan(berhasil ? L.endingBaik : L.endingBuruk, () => { bunyi(berhasil ? "baik" : "buruk"); if (berhasil) konfeti(); layarRingkasan(); });
+}
+
+function layarRingkasan() {
+  const L = CERITA[lv], total = L.kasus.length, baik = layarEnding.baik;
+  const d = baca();
+  d.terbaik[lv] = Math.max(d.terbaik[lv] || 0, skor);
+  const baru = [];
+  if (catatan.salahSebar === 0) baru.push("Rem Jempol");
+  if (catatan.bocor === 0) baru.push("Brankas Rapat");
+  if (catatan.terlewat === 0) baru.push("Kaca Pembesar Emas");
+  if (catatan.kaca === 0) baru.push("Tanpa Contekan");
+  if (catatan.ragu > 0) baru.push("Berani Ragu");
+  if (catatan.benar === total) baru.push("Tepat Semua: " + L.judul);
+  d.lencana = [...new Set([...d.lencana, ...baru])];
+  simpan(d);
+  const p = totalPoin(d);
+  const kebiasaan = [];
+  if (catatan.terlewat > 0) kebiasaan.push("Periksa pengirim, tautan, desakan waktu, dan permintaan data.");
+  if (catatan.salahSebar > 0) kebiasaan.push("Cek sumber sebelum meneruskan pesan ke grup.");
+  if (catatan.bocor > 0) kebiasaan.push("Jangan berikan kata sandi, OTP, KTP, atau uang lewat pesan.");
+  if (catatan.benar < total) kebiasaan.push("Kalau ragu, tahan dulu dan verifikasi.");
+  if (!kebiasaan.length) kebiasaan.push("Pertahankan. Modus penipuan terus berubah, jadi tetap waspada.");
+  const lanjut = URUTAN[URUTAN.indexOf(lv) + 1];
+  tampil(`
+    <h2>${baik ? "Kasus Terpecahkan" : "Kasus Belum Tuntas"}</h2>
+    <div class="berkas"><div class="skor" style="color:#8b2a22;text-shadow:none"><span id="angka">0</span> poin</div>
+      <p>Vonis tepat: ${catatan.benar} dari ${total}<br>Pangkat: <b>${pangkat(p)}</b> (${p} poin total)<br>Lencana ronde ini: ${baru.join(", ") || "belum ada"}</p></div>
+    <div class="berkas"><h3>Kebiasaan untuk dilatih</h3><ul>${kebiasaan.map(x => `<li>${x}</li>`).join("")}</ul></div>
+    <div class="berkas"><h3>Kartu Peringatan Detektif</h3>
+      <p>Kirim gambar ini ke teman atau grup yang suka meneruskan pesan.</p>
+      <img id="gbr" alt="Kartu Peringatan Detektif" style="width:100%;border-radius:8px;border:3px solid var(--tinta);display:block;margin:8px 0">
+      <button class="btn abu" onclick="salinGambar(this)">Salin gambar kartu</button></div>
+    <div class="berkas"><h3>Kartu Hasil dan Panduan Singkat</h3>
+      <textarea id="hasil" readonly>Hasil ${esc(namaPemain)} di Detektif Kota Lentera (${L.judul}): ${skor} poin, ${catatan.benar}/${total} vonis tepat.
+Panduan singkat:
+1. Cek sumber dan tanggal.
+2. Periksa pengirim dan tautan.
+3. Jaga OTP, kata sandi, KTP, dan uangmu.
+4. Ragu? Jangan teruskan dulu.</textarea>
+      <button class="btn abu" onclick="salin('hasil',this)">Salin kartu hasil</button></div>
+    ${baik && lanjut ? `<button class="btn" onclick="mulaiLevel('${lanjut}')">KASUS BERIKUTNYA</button>` : ""}
+    <button class="btn ${baik && lanjut ? "abu" : ""}" onclick="layarMenu()">${baik ? "KEMBALI KE PAPAN KASUS" : "COBA LAGI DARI PAPAN KASUS"}</button>`);
+  hitung("angka", skor);
+  kartuC = kartuPeringatan();
+  const im = document.getElementById("gbr"); if (im) im.src = kartuC.toDataURL("image/png");
+}
+
+function salin(id, tombol) {
+  const kotak = document.getElementById(id);
+  const manual = () => { kotak.select(); tombol.textContent = "Teks sudah diblok, salin manual"; };
+  if (!navigator.clipboard) return manual();
+  navigator.clipboard.writeText(kotak.value).then(() => tombol.textContent = "Tersalin", manual);
+}
+let kartuC;
+function salinGambar(t) {
+  if (!kartuC) return;
+  const m = () => { t.textContent = "Tekan lama atau klik kanan gambar untuk menyimpan"; };
+  if (!navigator.clipboard || !window.ClipboardItem) return m();
+  const blob = new Promise(r => kartuC.toBlob(r, "image/png"));
+  navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(() => { t.textContent = "Gambar tersalin"; }, m);
+}
+function bungkus(x, t, cx, y, max, lh) {
+  let l = "";
+  for (const w of t.split(" ")) { const u = l ? l + " " + w : w; if (x.measureText(u).width > max && l) { x.fillText(l, cx, y); y += lh; l = w; } else l = u; }
+  x.fillText(l, cx, y); return y;
+}
+function kartuPeringatan() {
+  const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d"), F = '"Special Elite","Courier New",monospace', K = 'Bangers,Impact,sans-serif';
+  x.fillStyle = "#f5ead0"; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 400; i++) { x.fillStyle = "rgba(120,90,40," + (Math.random() * .06) + ")"; x.fillRect(Math.random() * W, Math.random() * H, 3, 3); }
+  x.strokeStyle = "#1b1b1f"; x.lineWidth = 10; x.strokeRect(40, 40, W - 80, H - 80);
+  x.fillStyle = "#1b1b1f"; x.fillRect(40, 40, W - 80, 150);
+  x.textAlign = "center"; x.fillStyle = "#ffc83d"; x.font = "92px " + K; x.fillText("SURAT PERINGATAN DETEKTIF", W / 2, 150);
+  x.save(); x.translate(W / 2, 400); x.rotate(-.1); x.strokeStyle = "#d9453b"; x.lineWidth = 12; x.strokeRect(-330, -85, 660, 170);
+  x.fillStyle = "#d9453b"; x.font = "150px " + K; x.fillText("CEK DULU!", 0, 52); x.restore();
+  x.fillStyle = "#1b1b1f"; x.font = "46px " + F;
+  let y = bungkus(x, "Halo, makasih sudah berbagi info. Sebelum diteruskan, yuk kita cek sumbernya bareng-bareng. Kalau pesannya minta OTP, kata sandi, KTP, atau uang, jangan diberikan dulu ya.", W / 2, 620, W - 220, 66);
+  y += 100;
+  ["1. Cek sumber dan tanggal", "2. Periksa pengirim dan tautan", "3. Ragu? Tahan dulu"].forEach((t, i) => {
+    x.fillStyle = i % 2 ? "#ffe9a0" : "#ffc83d"; x.fillRect(150, y + i * 100 - 10, W - 300, 78); x.strokeStyle = "#1b1b1f"; x.lineWidth = 5; x.strokeRect(150, y + i * 100 - 10, W - 300, 78);
+    x.fillStyle = "#1b1b1f"; x.font = "38px " + F; x.fillText(t, W / 2, y + i * 100 + 42);
+  });
+  x.fillStyle = "#1b1b1f"; x.font = "44px " + F; x.fillText("Salam waspada, " + namaPemain, W / 2, H - 150);
+  x.fillStyle = "#6b5a38"; x.font = "30px " + F; x.fillText("Detektif Kota Lentera", W / 2, H - 100);
+  return c;
+}
+
+/* ---------- konfeti kertas ---------- */
+function konfeti(n = 90) {
+  if (kurangGerak) return;
+  const c = document.createElement("canvas");
+  c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50";
+  c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+  const x = c.getContext("2d"), w = ["#ffc83d", "#f5ead0", "#d9453b", "#4a86c9", "#37a872"];
+  const p = Array.from({ length: n }, () => ({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .5, v: 2 + Math.random() * 3, s: 5 + Math.random() * 7, r: Math.random() * 6, c: w[Math.floor(Math.random() * w.length)] }));
+  let t = 0;
+  (function f() {
+    x.clearRect(0, 0, c.width, c.height);
+    p.forEach(q => { q.y += q.v; q.r += .1; x.save(); x.translate(q.x, q.y); x.rotate(q.r); x.fillStyle = q.c; x.fillRect(-q.s / 2, -q.s / 2, q.s, q.s * .6); x.restore(); });
+    if (++t < 170) requestAnimationFrame(f); else c.remove();
+  })();
+}
+
+buatLatar();
+tombolSuara();
+layarJudul();
+</script>
+</body>
+</html>

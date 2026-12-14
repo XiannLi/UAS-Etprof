@@ -1,0 +1,1358 @@
+{
+ "versi": 1,
+ "catatan": "Semua kasus fiktif. Ikuti Aturan Pembuatan Kasus di proposal. Jalankan: node cek-kasus.js",
+ "urutan": [
+  "paket",
+  "banjir",
+  "topeng",
+  "bayangan"
+ ],
+ "level": {
+  "paket": {
+   "judul": "Paket dari Langit",
+   "pangkat": "Murid Detektif",
+   "warna": "#f3c969",
+   "kaca": 3,
+   "bantuan": "jumlah",
+   "pembuka": {
+    "set": "kantor",
+    "tokoh": [
+     "laras",
+     "pipit"
+    ],
+    "prop": null,
+    "dialog": [
+     [
+      "laras",
+      "Selamat datang di Biro Detektif Lentera, {n}. Kota kita lagi kebanjiran pesan palsu."
+     ],
+     [
+      "pipit",
+      "Saya Pipit, asisten magang! Tugas saya bikin kopi, tugas Kakak bikin kasus beres!"
+     ],
+     [
+      "laras",
+      "Kasus pertama: warga Pasar Senja terus dapat kabar paket aneh. Pelakunya dijuluki Kurir Hantu.",
+      "petir"
+     ],
+     [
+      "pipit",
+      "Eh... barusan ada bayangan di jendela. Kakak lihat nggak?",
+      "dalang"
+     ],
+     [
+      "laras",
+      "Abaikan dulu. Berangkat ke Pasar Senja!"
+     ]
+    ]
+   },
+   "kasus": [
+    {
+     "id": "paket-1",
+     "adegan": {
+      "set": "pasar",
+      "tokoh": [
+       "ratna"
+      ],
+      "prop": "ponsel",
+      "dialog": [
+       [
+        "ratna",
+        "Nak {n}, HP Ibu bunyi terus! Katanya paket Ibu nyangkut, disuruh bayar ongkir."
+       ],
+       [
+        "kamu",
+        "Tenang, Bu. Coba kita lihat pesannya bareng-bareng."
+       ]
+      ]
+     },
+     "jenis": "Chat WhatsApp",
+     "bagian": [
+      [
+       "Dari: +62 8XX-XXXX-1234 (kurir-lentera)",
+       "Nomor biasa, bukan layanan resmi ekspedisi."
+      ],
+      [
+       "Paket Ibu tertahan di gudang. Ongkir kurang Rp4.500.",
+       "Nominal kecil dipakai supaya korban lengah."
+      ],
+      [
+       "Bayar lewat tautan: cek-resi-lentera.example/bayar",
+       "Tautan bukan situs resmi ekspedisi."
+      ],
+      [
+       "Kalau tidak bayar 2 jam, paket dikembalikan.",
+       "Tekanan waktu."
+      ]
+     ],
+     "jawaban": "Phishing",
+     "lanjut": "data",
+     "alasan": "Pesan ini mengajak bayar lewat tautan palsu untuk mencuri data kartu atau akun.",
+     "verifikasi": "Buka aplikasi ekspedisi resmi lalu cek nomor resi di sana, jangan lewat tautan di chat.",
+     "jejak": "Kurir Hantu memakai nama ekspedisi dan minta bayar kecil-kecilan."
+    },
+    {
+     "id": "paket-2",
+     "adegan": {
+      "set": "pasar",
+      "tokoh": [
+       "hendra",
+       "pipit"
+      ],
+      "prop": "kertas",
+      "dialog": [
+       [
+        "hendra",
+        "Ini pesan berantai di grup RT. Katanya minuman botol merek 'Segarin' ada racunnya!"
+       ],
+       [
+        "pipit",
+        "Wah, serem. Tapi kok tanda serunya banyak banget ya..."
+       ]
+      ]
+     },
+     "jenis": "Pesan Berantai",
+     "bagian": [
+      [
+       "Diteruskan berkali-kali",
+       "Asal pesan tidak jelas."
+      ],
+      [
+       "PERINGATAN! Minuman Segarin MENGANDUNG RACUN, 5 orang meninggal!",
+       "Klaim menakutkan tanpa data korban."
+      ],
+      [
+       "Kata dokter di RS besar (namanya tidak disebut).",
+       "Sumber tanpa nama."
+      ],
+      [
+       "Kirim ke SEMUA grup sebelum terlambat!",
+       "Memaksa untuk menyebar."
+      ]
+     ],
+     "jawaban": "Hoaks",
+     "lanjut": "bagikan",
+     "alasan": "Tidak ada lembaga resmi, nama dokter, atau data kejadian. Isinya cuma ajakan menyebar.",
+     "verifikasi": "Cek situs BPOM atau media berita yang terpercaya.",
+     "jejak": "Si pembuat suka menakut-nakuti dan menyuruh pesan disebar."
+    },
+    {
+     "id": "paket-3",
+     "adegan": {
+      "set": "kantor",
+      "tokoh": [
+       "pipit"
+      ],
+      "prop": "surat",
+      "dialog": [
+       [
+        "pipit",
+        "Kak, kemarin saya beli kabel charger. Ini email dari tokonya. Aman nggak ya?"
+       ],
+       [
+        "kamu",
+        "Kita periksa dulu. Jangan langsung percaya, jangan juga langsung curiga."
+       ]
+      ]
+     },
+     "jenis": "Email",
+     "bagian": [
+      [
+       "Dari: pesanan@tokolentera.example (sama dengan alamat di aplikasi)"
+      ],
+      [
+       "Pesananmu #LT-2041 sedang dikirim."
+      ],
+      [
+       "Lacak lewat menu Pesanan di aplikasi Toko Lentera."
+      ],
+      [
+       "Kami tidak pernah meminta kata sandi atau kode OTP."
+      ]
+     ],
+     "jawaban": "Asli",
+     "lanjut": "bagikan",
+     "pribadi": true,
+     "alasan": "Alamat cocok, tidak ada tautan aneh, dan menyuruh cek lewat aplikasi sendiri.",
+     "verifikasi": "Cocokkan nomor pesanan di aplikasi resmi.",
+     "jejak": "Pesan asli tidak menekan dan tidak minta data. Ini pembanding yang bagus."
+    },
+    {
+     "id": "paket-4",
+     "adegan": {
+      "set": "ruang",
+      "tokoh": [
+       "dinda"
+      ],
+      "prop": "ponsel",
+      "dialog": [
+       [
+        "dinda",
+        "Aku jual jaket bekas di marketplace. Pembelinya baik banget, katanya salah transfer kebanyakan."
+       ],
+       [
+        "kamu",
+        "Hmm. Coba tunjukkan chat-nya."
+       ]
+      ]
+     },
+     "jenis": "Chat Marketplace",
+     "bagian": [
+      [
+       "Dari: pembeli_baru88 (akun dibuat kemarin)",
+       "Akun baru tanpa riwayat jual beli."
+      ],
+      [
+       "Aku sudah transfer Rp1.500.000, kelebihan Rp1.000.000. Ini foto buktinya.",
+       "Foto bukti transfer gampang dipalsukan."
+      ],
+      [
+       "Tolong kembalikan kelebihannya sekarang ya kak.",
+       "Minta uang kembali sebelum saldo dicek."
+      ],
+      [
+       "Aku buru-buru, nanti kukasih bintang 1 kalau lama.",
+       "Mengancam dan menekan."
+      ]
+     ],
+     "jawaban": "Phishing",
+     "lanjut": "uang",
+     "alasan": "Ini modus kelebihan transfer: bukti dipalsukan, korban disuruh mengirim uang asli.",
+     "verifikasi": "Cek saldo langsung di aplikasi bank sendiri, bukan lewat foto bukti.",
+     "jejak": "Kurir Hantu juga menyamar jadi pembeli dan menekan pakai ancaman ulasan."
+    },
+    {
+     "id": "paket-5",
+     "adegan": {
+      "set": "pasar",
+      "tokoh": [
+       "hendra"
+      ],
+      "prop": "ponsel",
+      "dialog": [
+       [
+        "hendra",
+        "Katanya gudang ekspedisi di Jalan Kenanga kebakaran. Paket warga hangus semua!"
+       ],
+       [
+        "kamu",
+        "Tahan dulu, Pak. Ini kabar dari siapa?"
+       ]
+      ]
+     },
+     "jenis": "Chat WhatsApp",
+     "bagian": [
+      [
+       "Dari: Mas Joko, tukang parkir pasar"
+      ],
+      [
+       "Tadi aku lihat asap hitam dari arah gudang ekspedisi."
+      ],
+      [
+       "Belum tahu pasti itu gudangnya atau bukan."
+      ],
+      [
+       "Aku belum lihat berita resminya."
+      ]
+     ],
+     "jawaban": "Belum Bisa Dipastikan",
+     "lanjut": "bagikan",
+     "alasan": "Saksinya jujur, tapi belum ada bukti. Ini bukan hoaks, tapi juga belum terbukti.",
+     "verifikasi": "Tunggu info dari pemadam kebakaran, ekspedisi, atau berita resmi.",
+     "jejak": "Tidak semua kabar buatan Kurir Hantu. Yang belum jelas ditahan dulu."
+    }
+   ],
+   "kesimpulan": {
+    "tanya": "Pilih semua pernyataan yang cocok dengan pola Kurir Hantu.",
+    "opsi": [
+     [
+      "Menyamar sebagai kurir atau pembeli",
+      1
+     ],
+     [
+      "Memakai nominal kecil dan batas waktu supaya korban buru-buru",
+      1
+     ],
+     [
+      "Mengarahkan korban ke tautan atau transfer di luar aplikasi resmi",
+      1
+     ],
+     [
+      "Selalu bekerja siang hari di Pasar Senja",
+      0
+     ],
+     [
+      "Hanya menyebar kabar soal cuaca",
+      0
+     ]
+    ]
+   },
+   "lapor": [
+    "Langkah lapor apa yang tepat untuk Bu Ratna dan Dinda?",
+    [
+     "Kirim ulang pesan ke semua kontak supaya semua tahu",
+     "Simpan tangkapan layar, blokir nomornya, lalu lapor ke ekspedisi atau platform resmi",
+     "Balas pesannya dan marahi pelaku"
+    ],
+    1
+   ],
+   "endingBaik": {
+    "set": "pasar",
+    "tokoh": [
+     "ratna",
+     "pipit"
+    ],
+    "prop": null,
+    "dialog": [
+     [
+      "ratna",
+      "Alhamdulillah Ibu nggak jadi klik tautannya. Makasih ya, Nak {n}!"
+     ],
+     [
+      "pipit",
+      "Kurir Hantu ketahuan! Eh... itu siapa di atap?",
+      "dalang"
+     ],
+     [
+      "dalang",
+      "Lumayan untuk murid baru. Tapi kota ini panggungku...",
+      "petir"
+     ],
+     [
+      "laras",
+      "Kamu resmi naik pangkat jadi Detektif Muda, {n}. Lanjut ke kasus banjir kabar!"
+     ]
+    ]
+   },
+   "endingBuruk": {
+    "set": "pasar",
+    "tokoh": [
+     "ratna",
+     "pipit"
+    ],
+    "prop": null,
+    "dialog": [
+     [
+      "ratna",
+      "Ibu masih bingung mana yang asli, Nak. Pelan-pelan ya jelasinnya."
+     ],
+     [
+      "pipit",
+      "Masih ada pesan palsu yang beredar. Tapi belum terlambat kok!"
+     ],
+     [
+      "laras",
+      "Periksa ulang jejaknya dan coba lagi, {n}."
+     ]
+    ]
+   }
+  },
+  "banjir": {
+   "judul": "Banjir Kabar",
+   "pangkat": "Detektif Muda",
+   "warna": "#8cc7e8",
+   "kaca": 2,
+   "bantuan": "arah",
+   "pembuka": {
+    "set": "jalan",
+    "tokoh": [
+     "laras",
+     "pipit"
+    ],
+    "prop": null,
+    "dialog": [
+     [
+      "laras",
+      "Sudah tiga hari hujan. Sungai naik, dan kabar palsu ikut banjir."
+     ],
+     [
+      "pipit",
+      "Semua grup warga ramai. Semua panik, semua main teruskan!"
+     ],
+     [
+      "laras",
+      "Pelakunya kita sebut Si Gema. Ia menggemakan kabar sampai orang percaya.",
+      "petir"
+     ],
+     [
+      "pipit",
+      "Hati-hati, {n}. Dia suka memanfaatkan rasa takut."
+     ]
+    ]
+   },
+   "kasus": [
+    {
+     "id": "banjir-1",
+     "adegan": {
+      "set": "jalan",
+      "tokoh": [
+       "dinda",
+       "pipit"
+      ],
+      "prop": "ponsel",
+      "dialog": [
+       [
+        "dinda",
+        "Kak! Bendungan katanya jebol! Aku mau share ke semua grup sekarang!"
+       ],
+       [
+        "kamu",
+        "Tahan dulu jarimu. Kita bedah pesannya."
+       ]
+      ]
+     },
+     "jenis": "Pesan Berantai",
+     "bagian": [
+      [
+       "Diteruskan berkali-kali",
+       "Asal pesan tidak diketahui."
+      ],
+      [
+       "BENDUNGAN LENTERA JEBOL! Segera mengungsi ke gunung!",
+       "Perintah mengungsi tanpa pengumuman resmi."
+      ],
+      [
+       "[foto banjir, di sudut ada tulisan kecil 'Banjir 2019']",
+       "Foto lama dipakai ulang."
+      ],
+      [
+       "Dari kerabat orang dalam. Jangan bilang siapa-siapa.",
+       "Sumber rahasia, tidak bisa dicek."
+      ],
+      [
+       "Sebarkan sebelum terlambat!",
+       "Mendesak untuk menyebar."
+      ]
+     ],
+     "jawaban": "Hoaks",
+     "lanjut": "bagikan",
+     "alasan": "Fotonya lama, tidak ada sumber resmi, dan isinya mengajak panik.",
+     "verifikasi": "Cek akun resmi BPBD dan pemerintah kota.",
+     "jejak": "Si Gema memakai foto lama supaya kabarnya tampak nyata."
+    },
+    {
+     "id": "banjir-2",
+     "adegan": {
+      "set": "jalan",
+      "tokoh": [
+       "laras"
+      ],
+      "prop": "kertas",
+      "dialog": [
+       [
+        "laras",
+        "Ini pengumuman dari BPBD. Bandingkan dengan pesan tadi, {n}."
+       ]
+      ]
+     },
+     "jenis": "Pengumuman",
+     "bagian": [
+      [
+       "Dari akun resmi: BPBD Kota Lentera (tertaut di situs kota)"
+      ],
+      [
+       "Status Siaga 2: sungai Lentera naik 40 cm."
+      ],
+      [
+       "Warga bantaran sungai diminta bersiap, belum perlu mengungsi."
+      ],
+      [
+       "Info terbaru ada di bpbd.lentera.example."
+      ]
+     ],
+     "jawaban": "Asli",
+     "lanjut": "bagikan",
+     "alasan": "Akun resmi, isinya terukur, dan menyertakan sumber yang bisa dicek.",
+     "verifikasi": "Cocokkan dengan situs resmi BPBD.",
+     "jejak": "Kabar asli menyebut angka dan sumber, bukan menyuruh panik."
+    },
+    {
+     "id": "banjir-3",
+     "adegan": {
+      "set": "ruang",
+      "tokoh": [
+       "hendra"
+      ],
+      "prop": "ponsel",
+      "dialog": [
+       [
+        "hendra",
+        "Ada yang kirim nomor rekening untuk korban banjir. Bapak mau transfer lima ratus ribu."
+       ],
+       [
+        "kamu",
+        "Sebentar, Pak. Niatnya mulia, tapi kita periksa dulu."
+       ]
+      ]
+     },
+     "jenis": "Postingan Medsos",
+     "bagian": [
+      [
+       "Akun: @peduli_banjir_lentera (dibuat 2 hari lalu)",
+       "Akun baru, tidak ada riwayat kegiatan."
+      ],
+      [
+       "[foto anak menangis di tengah banjir]",
+       "Foto bisa diambil dari tempat lain."
+      ],
+      [
+       "Donasi ke rekening pribadi a.n. Budi S. 0000-1111-22",
+       "Penggalangan dana resmi tidak memakai rekening pribadi."
+      ],
+      [
+       "Transfer sekarang, laporan menyusul.",
+       "Tidak ada keterbukaan laporan."
+      ]
+     ],
+     "jawaban": "Phishing",
+     "lanjut": "uang",
+     "alasan": "Penggalangan dana palsu memanfaatkan rasa kasihan, dan uang masuk ke rekening pribadi.",
+     "verifikasi": "Salurkan lewat lembaga resmi yang punya izin dan laporan terbuka.",
+     "jejak": "Si Gema memanfaatkan rasa kasihan, bukan cuma rasa takut."
+    },
+    {
+     "id": "banjir-4",
+     "adegan": {
+      "set": "jalan",
+      "tokoh": [
+       "pipit"
+      ],
+      "prop": "ponsel",
+      "dialog": [
+       [
+        "pipit",
+        "Postingan warga: jembatan Kenanga retak! Fotonya jelas, lokasinya disebut juga."
+       ],
+       [
+        "kamu",
+        "Menarik. Yang ini terasa beda dari tadi."
+       ]
+      ]
+     },
+     "jenis": "Postingan Warga",
+     "bagian": [
+      [
+       "Akun: Rina (akun lama, sering memposting kegiatan RT)"
+      ],
+      [
+       "Jembatan Kenanga retak di sisi timur. Foto diambil tadi pagi."
+      ],
+      [
+       "Aku sudah lapor ke kelurahan."
+      ],
+      [
+       "Belum ada tanggapan resmi dari dinas."
+      ]
+     ],
+     "jawaban": "Belum Bisa Dipastikan",
+     "lanjut": "bagikan",
+     "alasan": "Tampak jujur dan sudah dilaporkan, tapi belum ada konfirmasi dinas.",
+     "verifikasi": "Tunggu konfirmasi dinas atau kelurahan, dan hindari jembatan itu dulu.",
+     "jejak": "Warga jujur bisa saja benar. Belum terkonfirmasi tidak sama dengan hoaks."
+    },
+    {
+     "id": "banjir-5",
+     "adegan": {
+      "set": "kantor",
+      "tokoh": [
+       "laras"
+      ],
+      "prop": "ponsel",
+      "dialog": [
+       [
+        "laras",
+        "Yang terakhir masuk ke ponsel saya pagi tadi. Menurutmu?"
+       ]
+      ]
+     },
+     "jenis": "SMS",
+     "bagian": [
+      [
+       "Dari: BANSOS-LENTERA (nomor tidak terdaftar)",
+       "Pengirim bukan nomor atau situs resmi."
+      ],
+      [
+       "Anda terpilih menerima bantuan banjir Rp600.000.",
+       "Penerima bantuan tidak dipilih lewat SMS."
+      ],
+      [
+       "Isi data di bansos-lentera.example/klaim (KTP, PIN ATM)",
+       "Meminta KTP dan PIN."
+      ],
+      [
+       "Berlaku sampai hari ini pukul 17.00.",
+       "Tekanan waktu."
+      ]
+     ],
+     "jawaban": "Phishing",
+     "lanjut": "data",
+     "alasan": "Tujuannya mengambil data KTP dan PIN.",
+     "verifikasi": "Tanya ke kelurahan atau dinas sosial. Jangan isi data lewat tautan SMS.",
+     "jejak": "SMS bantuan palsu ini dikirim dari jaringan yang sama dengan donasi palsu. Si Gema bekerja untuk seseorang."
+    }
+   ],
+   "kesimpulan": {
+    "tanya": "Pilih semua pernyataan yang cocok dengan cara kerja Si Gema.",
+    "opsi": [
+     [
+      "Memanfaatkan rasa takut dan rasa kasihan saat bencana",
+      1
+     ],
+     [
+      "Memakai foto lama dan sumber tanpa nama",
+      1
+     ],
+     [
+      "Menyamar sebagai lembaga bantuan untuk minta uang atau data",
+      1
+     ],
+     [
+      "Hanya muncul saat cuaca cerah",
+      0
+     ],
+     [
+      "Selalu menyertakan sumber resmi yang bisa dicek",
+      0
+     ]
+    ]
+   },
+   "lapor": [
+    "Apa yang sebaiknya dilakukan warga saat melihat kabar bencana?",
+    [
+     "Teruskan dulu, benar atau tidaknya urusan belakangan",
+     "Cek akun resmi BPBD dulu, baru putuskan mau membagikan atau tidak",
+     "Tunggu sampai ada yang menegur dulu"
+    ],
+    1
+   ],
+   "endingBaik": {
+    "set": "jalan",
+    "tokoh": [
+     "hendra",
+     "laras"
+    ],
+    "prop": null,
+    "dialog": [
+     [
+      "hendra",
+      "Berkat kamu, grup RT berhenti menyebar kabar bendungan jebol. Terima kasih, {n}."
+     ],
+     [
+      "laras",
+      "Si Gema berhenti. Tapi ternyata dia cuma anak buah."
+     ],
+     [
+      "dalang",
+      "Kabar adalah panggungku. Selanjutnya, kubuka topengku sendiri.",
+      "petir"
+     ],
+     [
+      "laras",
+      "Siap-siap, {n}. Kasus berikutnya menunggu, dan kamu diangkat jadi Inspektur."
+     ]
+    ]
+   },
+   "endingBuruk": {
+    "set": "jalan",
+    "tokoh": [
+     "hendra",
+     "pipit"
+    ],
+    "prop": null,
+    "dialog": [
+     [
+      "hendra",
+      "Masih ada warga yang percaya bendungan jebol. Susah juga ya meluruskannya."
+     ],
+     [
+      "pipit",
+      "Kita belum kalah! Ayo periksa ulang jejaknya."
+     ]
+    ]
+   }
+  },
+  "topeng": {
+   "judul": "Topeng Sang Dalang",
+   "pangkat": "Inspektur Kota",
+   "warna": "#c8a2e0",
+   "kaca": 1,
+   "bantuan": "tanpa",
+   "pembuka": {
+    "set": "kantor",
+    "tokoh": [
+     "laras",
+     "pipit"
+    ],
+    "prop": null,
+    "dialog": [
+     [
+      "laras",
+      "Semua jejak mengarah ke satu nama: Sang Dalang."
+     ],
+     [
+      "pipit",
+      "Kali ini pesannya sopan, rapi, kadang pakai suara mirip orang yang kita kenal."
+     ],
+     [
+      "laras",
+      "Ingat, {n}: tidak semua yang aneh itu palsu, dan tidak semua yang rapi itu asli.",
+      "petir"
+     ]
+    ]
+   },
+   "kasus": [
+    {
+     "id": "topeng-1",
+     "adegan": {
+      "set": "kantor",
+      "tokoh": [
+       "pipit"
+      ],
+      "prop": "ponsel",
+      "dialog": [
+       [
+        "pipit",
+        "Kak, 'Bu Direktur' kirim voice note minta transfer. Suaranya mirip banget!"
+       ],
+       [
+        "kamu",
+        "Mirip belum tentu benar. Kita lihat lengkapnya."
+       ]
+      ]
+     },
+     "jenis": "Chat WhatsApp",
+     "bagian": [
+      [
+       "Dari: 'Bu Direktur' (nomor baru, foto profil sama dengan aslinya)",
+       "Nomornya berbeda dari kontak asli."
+      ],
+      [
+       "[voice note 0:12, suaranya mirip beliau]",
+       "Suara sekarang bisa ditiru dengan teknologi."
+      ],
+      [
+       "Tolong transfer Rp12 juta ke rekening vendor sebelum jam 3.",
+       "Perintah transfer besar dan mendadak."
+      ],
+      [
+       "Jangan bilang ke yang lain dulu ya, ini rahasia.",
+       "Mengisolasi korban agar tidak bertanya."
+      ]
+     ],
+     "jawaban": "Phishing",
+     "lanjut": "uang",
+     "alasan": "Penyamar meniru atasan. Suara dan foto meyakinkan, tapi nomornya baru, mendadak, dan rahasia.",
+     "verifikasi": "Telepon atasan lewat nomor lama dan konfirmasi ke bagian keuangan.",
+     "jejak": "Sang Dalang meniru orang yang dipercaya dan menyuruh korban merahasiakannya."
+    },
+    {
+     "id": "topeng-2",
+     "adegan": {
+      "set": "kantor",
+      "tokoh": [
+       "laras"
+      ],
+      "prop": "surat",
+      "dialog": [
+       [
+        "laras",
+        "Setelah itu, bagian HRD kirim ini ke semua staf. Menurutmu?"
+       ]
+      ]
+     },
+     "jenis": "Email",
+     "bagian": [
+      [
+       "Dari: hrd@lentera-corp.example (sama dengan alamat di surat kontrak)"
+      ],
+      [
+       "Waspada penipuan yang mengatasnamakan pimpinan."
+      ],
+      [
+       "Perintah transfer hanya sah lewat sistem keuangan dan telepon konfirmasi."
+      ],
+      [
+       "Laporkan pesan mencurigakan ke bagian TI kantor."
+      ]
+     ],
+     "jawaban": "Asli",
+     "lanjut": "bagikan",
+     "alasan": "Alamat cocok, tidak meminta tindakan berisiko, dan memberi cara untuk memeriksa.",
+     "verifikasi": "Cocokkan dengan pengumuman di intranet atau tanya HRD langsung.",
+     "jejak": "Kantor sudah tahu ada penyamar. Laporanmu sangat dibutuhkan."
+    },
+    {
+     "id": "topeng-3",
+     "adegan": {
+      "set": "ruang",
+      "tokoh": [
+       "dinda"
+      ],
+      "prop": "ponsel",
+      "dialog": [
+       [
+        "dinda",
+        "Temanku untung 30% per minggu dari robot trading! Aku mau ikut juga!"
+       ],
+       [
+        "kamu",
+        "Untung segede itu? Coba lihat tawarannya."
+       ]
+      ]
+     },
+     "jenis": "Postingan Medsos",
+     "bagian": [
+      [
+       "Akun: @cuan_bareng_robot (pengikut 80 ribu)",
+       "Banyak pengikut belum tentu tepercaya, bisa akun bot."
+      ],
+      [
+       "Robot trading: untung 30% per minggu, modal aman 100%!",
+       "Untung besar tanpa risiko itu mustahil."
+      ],
+      [
+       "Izin resmi dari lembaga keuangan? Tidak dicantumkan.",
+       "Tidak ada izin dari lembaga keuangan resmi."
+      ],
+      [
+       "Testimoni: [foto saldo member, namanya disamarkan]",
+       "Testimoni gampang dibuat-buat."
+      ],
+      [
+       "Daftar hari ini, setor modal minimal Rp2 juta ke rekening admin.",
+       "Setor uang ke rekening pribadi."
+      ]
+     ],
+     "jawaban": "Phishing",
+     "lanjut": "uang",
+     "alasan": "Janji untung besar dan 'modal aman' adalah ciri khas penipuan investasi.",
+     "verifikasi": "Cek izin di situs OJK dan tanya orang yang paham keuangan.",
+     "jejak": "Dengan umpan cuan, korban dibujuk menyetor uang."
+    },
+    {
+     "id": "topeng-4",
+     "adegan": {
+      "set": "ruang",
+      "tokoh": [
+       "ratna"
+      ],
+      "prop": "kertas",
+      "dialog": [
+       [
+        "ratna",
+        "Anak Ibu kirim artikel: air rebusan daun anu bisa sembuhkan semua penyakit dalam tiga hari."
+       ],
+       [
+        "kamu",
+        "Wah. Ayo kita bongkar bareng, Bu."
+       ]
+      ]
+     },
+     "jenis": "Artikel Berita",
+     "bagian": [
+      [
+       "Peneliti Hebat Temukan Obat Segala Penyakit!",
+       "Judul berlebihan."
+      ],
+      [
+       "Studi membuktikan, kata pakar kesehatan (tanpa nama).",
+       "Pakar dan studinya tidak disebutkan."
+      ],
+      [
+       "Dokter tidak mau Anda tahu rahasia ini.",
+       "Teori rahasia untuk menumbuhkan curiga pada ahli."
+      ],
+      [
+       "Baca selengkapnya dan pesan paket herbal di sehat-alami.example",
+       "Ujung-ujungnya jualan."
+      ]
+     ],
+     "jawaban": "Hoaks",
+     "lanjut": "bagikan",
+     "alasan": "Klaim berlebihan tanpa sumber ilmiah, dan berujung ke jualan produk.",
+     "verifikasi": "Tanya tenaga kesehatan atau cek situs Kementerian Kesehatan.",
+     "jejak": "Sang Dalang memakai kabar palsu untuk jualan dan menumbuhkan curiga pada ahli."
+    },
+    {
+     "id": "topeng-5",
+     "adegan": {
+      "set": "jalan",
+      "tokoh": [
+       "hendra"
+      ],
+      "prop": "ponsel",
+      "dialog": [
+       [
+        "hendra",
+        "Beredar video, katanya Wali Kota mau mengundurkan diri! Rekamannya bocor!"
+       ],
+       [
+        "pipit",
+        "Kak, hati-hati. Jangan-jangan ini rekayasa."
+       ]
+      ]
+     },
+     "jenis": "Video Singkat",
+     "bagian": [
+      [
+       "Dari: grup RT, diteruskan Pak Hendra"
+      ],
+      [
+       "[video 20 detik, wajah mirip Wali Kota, suara agak patah-patah]",
+       "Bisa rekayasa, bisa juga rekaman asli."
+      ],
+      [
+       "Tidak ada tanggal dan lokasi rekaman.",
+       "Konteksnya tidak lengkap."
+      ],
+      [
+       "Belum ada pernyataan dari kantor Wali Kota."
+      ]
+     ],
+     "jawaban": "Belum Bisa Dipastikan",
+     "lanjut": "bagikan",
+     "alasan": "Ada tanda janggal, tapi belum cukup bukti untuk menyebutnya palsu atau asli.",
+     "verifikasi": "Tunggu klarifikasi dari akun resmi kantor Wali Kota.",
+     "jejak": "Video yang janggal belum tentu palsu. Bukti dulu, tuduhan belakangan."
+    },
+    {
+     "id": "topeng-6",
+     "adegan": {
+      "set": "ruang",
+      "tokoh": [
+       "dinda"
+      ],
+      "prop": "ponsel",
+      "dialog": [
+       [
+        "dinda",
+        "Ada undangan pernikahan digital dari nomor nggak dikenal. Katanya harus pasang aplikasi biar bisa lihat."
+       ],
+       [
+        "laras",
+        "Itu dia jebakan terakhirnya. Cepat, periksa!",
+        "goyang"
+       ]
+      ]
+     },
+     "jenis": "Chat WhatsApp",
+     "bagian": [
+      [
+       "Dari: nomor tidak dikenal (+62 8XX-XXXX-5566)"
+      ],
+      [
+       "Kamu diundang ke pernikahan kami! Lihat undangannya di sini."
+      ],
+      [
+       "Pasang dulu aplikasi Undangan-Digital.apk ya.",
+       "Aplikasi di luar toko resmi bisa membobol HP."
+      ],
+      [
+       "Izinkan semua akses (pesan, kontak, SMS).",
+       "Meminta izin yang berlebihan."
+      ]
+     ],
+     "jawaban": "Phishing",
+     "lanjut": "data",
+     "alasan": "File apk di luar toko aplikasi dipakai untuk membaca pesan dan mencuri kode OTP.",
+     "verifikasi": "Tanya langsung pengundang lewat nomor yang kamu kenal. Jangan pasang apk dari chat.",
+     "jejak": "Aplikasi palsu mencuri OTP. Itu jalan terakhir Sang Dalang untuk membobol rekening."
+    }
+   ],
+   "kesimpulan": {
+    "tanya": "Pilih semua pernyataan yang cocok dengan cara kerja Sang Dalang.",
+    "opsi": [
+     [
+      "Meniru orang yang dipercaya dan meminta korban merahasiakannya",
+      1
+     ],
+     [
+      "Memakai umpan untung besar atau kabar sensasional supaya korban bertindak cepat",
+      1
+     ],
+     [
+      "Membuat pesan rapi dan sopan supaya tampak resmi",
+      1
+     ],
+     [
+      "Selalu meninggalkan salah ketik di mana-mana",
+      0
+     ],
+     [
+      "Tidak pernah meminta uang atau data",
+      0
+     ]
+    ]
+   },
+   "lapor": [
+    "Semua jejak sudah terkumpul. Langkah pelaporan mana yang tepat?",
+    [
+     "Kumpulkan tangkapan layar, nomor rekening, dan tautan, lalu laporkan ke pihak berwenang dan platform dengan data pribadi ditutup",
+     "Sebar foto dan nama yang dicurigai ke semua grup",
+     "Hapus semua pesan supaya tidak ada bukti"
+    ],
+    0
+   ],
+   "endingBaik": {
+    "set": "kantor",
+    "tokoh": [
+     "laras",
+     "pipit"
+    ],
+    "prop": null,
+    "dialog": [
+     [
+      "laras",
+      "Rekening vendor palsu dibekukan dan halaman penipuan ditutup. Itu berkat laporanmu."
+     ],
+     [
+      "pipit",
+      "Sang Dalang kabur! Topengnya jatuh... eh, itu cuma topeng."
+     ],
+     [
+      "dalang",
+      "Kalian menang malam ini. Aku cuma satu dari banyak topeng.",
+      "dalang"
+     ],
+     [
+      "laras",
+      "Selamat, Inspektur {n}. Tapi sepertinya masih ada jaringan baru di balik layar.",
+      "petir"
+     ]
+    ]
+   },
+   "endingBuruk": {
+    "set": "kantor",
+    "tokoh": [
+     "laras",
+     "pipit"
+    ],
+    "prop": null,
+    "dialog": [
+     [
+      "laras",
+      "Masih ada rekening penipu yang belum terblokir. Buktinya belum lengkap."
+     ],
+     [
+      "pipit",
+      "Semangat, Inspektur! Kita periksa jejaknya sekali lagi."
+     ]
+    ]
+   }
+  },
+  "bayangan": {
+   "judul": "Bayangan di Balik Layar",
+   "pangkat": "Kepala Detektif",
+   "warna": "#7fd4a8",
+   "kaca": 1,
+   "bantuan": "tanpa",
+   "pembuka": {
+    "set": "kantor",
+    "tokoh": [
+     "laras",
+     "pipit"
+    ],
+    "prop": null,
+    "dialog": [
+     [
+      "laras",
+      "Sang Dalang memang pergi, {n}, tapi data warga yang bocor mulai dimanfaatkan jaringan baru."
+     ],
+     [
+      "pipit",
+      "Warga dapat tawaran kerja aneh, kuis berhadiah, sampai tuduhan sepihak di medsos!"
+     ],
+     [
+      "laras",
+      "Ini ujian etika digital sesungguhnya: jaga privasi, tahan jari, dan lindungi data pribadi.",
+      "petir"
+     ]
+    ]
+   },
+   "kasus": [
+    {
+     "id": "bayangan-1",
+     "adegan": {
+      "set": "ruang",
+      "tokoh": [
+       "dinda"
+      ],
+      "prop": "ponsel",
+      "dialog": [
+       [
+        "dinda",
+        "Kak! Aku ditawari kerja paruh waktu cuma like video, dibayar Rp50.000 per tugas!"
+       ],
+       [
+        "kamu",
+        "Tawaran semudah itu patut dicurigai. Coba lihat syaratnya."
+       ]
+      ]
+     },
+     "jenis": "Chat WhatsApp",
+     "bagian": [
+      [
+       "Dari: HRD-Rekrutmen (+62 8XX-XXXX-9090, tidak menyebut nama perusahaan)",
+       "Pengirim tidak jelas dan memakai nomor pribadi."
+      ],
+      [
+       "Kerja dari rumah, cukup like 3 video dibayar Rp50.000 langsung cair.",
+       "Imbalan tidak masuk akal untuk pekerjaan sepele."
+      ],
+      [
+       "Untuk tugas berbayar Rp500.000, setor deposit Rp200.000 dulu ke rekening mentor.",
+       "Kerja resmi tidak meminta pelamar menyetor uang deposit."
+      ],
+      [
+       "Kuota tinggal 2 orang, transfer dalam 15 menit!",
+       "Tekanan waktu agar korban tidak sempat berpikir."
+      ]
+     ],
+     "jawaban": "Phishing",
+     "lanjut": "uang",
+     "alasan": "Ini modus penipuan kerja paruh waktu (task scam): korban dipancing komisi kecil lalu diminta setor deposit besar.",
+     "verifikasi": "Perusahaan resmi tidak pernah meminta uang deposit dari pelamar kerja.",
+     "jejak": "Jaringan baru memakai umpan lowongan kerja mudah untuk memeras deposit."
+    },
+    {
+     "id": "bayangan-2",
+     "adegan": {
+      "set": "jalan",
+      "tokoh": [
+       "hendra",
+       "pipit"
+      ],
+      "prop": "ponsel",
+      "dialog": [
+       [
+        "hendra",
+        "Ada akun anonim memposting foto wajah dan alamat rumah seseorang, katanya dia pencuri motor!"
+       ],
+       [
+        "pipit",
+        "Wah, netizen sudah ramai menghujat dan mau ikut menyebarkan!"
+       ]
+      ]
+     },
+     "jenis": "Postingan Medsos",
+     "bagian": [
+      [
+       "Akun: @info_lentera_anonim (tanpa identitas pengelola)",
+       "Akun anonim, tidak bertanggung jawab atas kebenaran klaim."
+      ],
+      [
+       "VIRALKAN! Orang ini pencuri motor. Ini foto wajah dan alamat rumahnya!",
+       "Menyebar data pribadi (doxxing) dan menghakimi tanpa proses hukum."
+      ],
+      [
+       "Belum ada laporan polisi atau rekaman bukti yang jelas.",
+       "Tidak ada bukti sahih."
+      ]
+     ],
+     "jawaban": "Belum Bisa Dipastikan",
+     "lanjut": "bagikan",
+     "alasan": "Tuduhan belum terbukti dan menyebar data pribadi orang lain (doxxing) melanggar etika serta hukum jika salah sasaran.",
+     "verifikasi": "Jangan ikut menyebarkan. Arahkan pelapor untuk melapor resmi ke pihak kepolisian.",
+     "jejak": "Ikut memviralkan tuduhan tanpa bukti bisa menghancurkan hidup orang yang tidak bersalah."
+    },
+    {
+     "id": "bayangan-3",
+     "adegan": {
+      "set": "kantor",
+      "tokoh": [
+       "pipit"
+      ],
+      "prop": "surat",
+      "dialog": [
+       [
+        "pipit",
+        "Kak, ada email soal pembaruan kebijakan privasi dari layanan portal warga. Aman nggak?"
+       ],
+       [
+        "kamu",
+        "Coba kita baca teliti dulu isinya."
+       ]
+      ]
+     },
+     "jenis": "Email",
+     "bagian": [
+      [
+       "Dari: privasi@layanan.lentera.example (domain resmi portal kota)"
+      ],
+      [
+       "Kami memperbarui kebijakan privasi terkait penyimpanan data mulai bulan depan."
+      ],
+      [
+       "Anda dapat membaca ringkasannya langsung di menu Pengaturan aplikasi Portal Lentera."
+      ],
+      [
+       "Anda tidak perlu membalas email ini atau mengirim data apa pun."
+      ]
+     ],
+     "jawaban": "Asli",
+     "lanjut": "bagikan",
+     "pribadi": true,
+     "alasan": "Domain resmi, tidak menekan, dan tidak menyuruh mengklik tautan login atau menyerahkan data.",
+     "verifikasi": "Buka aplikasi resmi secara manual untuk memeriksa pengumuman yang sama.",
+     "jejak": "Pemberitahuan privasi resmi selalu transparan dan tidak meminta OTP atau sandi."
+    },
+    {
+     "id": "bayangan-4",
+     "adegan": {
+      "set": "pasar",
+      "tokoh": [
+       "ratna"
+      ],
+      "prop": "kertas",
+      "dialog": [
+       [
+        "ratna",
+        "Nak {n}, grup pengajian heboh! Katanya besok semua chat WhatsApp bakal disadap otomatis!"
+       ],
+       [
+        "kamu",
+        "Tenang, Bu. Coba kita cek pola pesannya."
+       ]
+      ]
+     },
+     "jenis": "Pesan Berantai",
+     "bagian": [
+      [
+       "Diteruskan berkali-kali",
+       "Sumber awal tidak jelas."
+      ],
+      [
+       "INFO PENTING! Mulai besok jam 00.00 semua chat disadap sistem baru!",
+       "Klaim menakut-nakuti tanpa dasar teknis."
+      ],
+      [
+       "Kirim pesan ini ke 10 kontak agar akunmu bebas dari penyadapan!",
+       "Ciri khas hoaks berantai yang tidak masuk akal."
+      ]
+     ],
+     "jawaban": "Hoaks",
+     "lanjut": "bagikan",
+     "alasan": "Meneruskan pesan berantai tidak pernah bisa mengubah pengaturan privasi atau keamanan aplikasi.",
+     "verifikasi": "Cek pengaturan keamanan resmi di aplikasi (seperti enkripsi dan verifikasi dua langkah).",
+     "jejak": "Hoaks soal privasi sering dipakai untuk membuat warga panik dan menyebar pesan massal."
+    },
+    {
+     "id": "bayangan-5",
+     "adegan": {
+      "set": "ruang",
+      "tokoh": [
+       "dinda"
+      ],
+      "prop": "ponsel",
+      "dialog": [
+       [
+        "dinda",
+        "Aku menang undian HP terbaru dari akun kuis! Cuma disuruh isi formulir data diri."
+       ],
+       [
+        "laras",
+        "Tunggu! Lihat data apa saja yang mereka minta.",
+        "goyang"
+       ]
+      ]
+     },
+     "jenis": "SMS",
+     "bagian": [
+      [
+       "Dari: HADIAH-RESMI (nomor pribadi)",
+       "Bukan saluran resmi penyelenggara."
+      ],
+      [
+       "Selamat! Anda menang 1 unit smartphone tanpa ikut undian.",
+       "Menang undian yang tidak pernah diikuti."
+      ],
+      [
+       "Klaim di hadiah-lentera.example: isi nama ibu kandung, tanggal lahir, dan foto selfie memegang KTP.",
+       "Data sensitif untuk pembobolan rekening dan pinjaman online ilegal."
+      ]
+     ],
+     "jawaban": "Phishing",
+     "lanjut": "data",
+     "alasan": "Selfie dengan KTP dan nama ibu kandung adalah data kunci untuk menyalahgunakan identitas korban.",
+     "verifikasi": "Abaikan hadiah dari undian yang tidak pernah diikuti, dan jangan pernah unggah foto KTP ke tautan asing.",
+     "jejak": "Pencurian identitas lewat kuis palsu adalah cara jaringan ini mengumpulkan data warga."
+    }
+   ],
+   "kesimpulan": {
+    "tanya": "Pilih semua prinsip etika dan keamanan digital dari kasus ini.",
+    "opsi": [
+     [
+      "Tidak menyetor uang deposit untuk tawaran kerja yang mencurigakan",
+      1
+     ],
+     [
+      "Tidak ikut menyebarkan tuduhan dan data pribadi (doxxing) tanpa bukti resmi",
+      1
+     ],
+     [
+      "Menjaga foto KTP, nama ibu kandung, dan data sensitif dari tautan asing",
+      1
+     ],
+     [
+      "Meneruskan pesan berantai agar akun bebas dari penyadapan",
+      0
+     ],
+     [
+      "Langsung percaya jika menang undian meski tidak pernah mendaftar",
+      0
+     ]
+    ]
+   },
+   "lapor": [
+    "Jika kamu menemukan akun yang menyebar data pribadi orang lain atau menipu lowongan kerja, apa tindakan paling etis?",
+    [
+     "Gunakan fitur lapor (report) di platform terkait dan edukasi sekitar tanpa ikut menyebar data korban",
+     "Ikut berkomentar kasar dan menyebarkan ulang postingannya",
+     "Simpan data pribadi korban untuk koleksi"
+    ],
+    0
+   ],
+   "endingBaik": {
+    "set": "kantor",
+    "tokoh": [
+     "laras",
+     "pipit"
+    ],
+    "prop": null,
+    "dialog": [
+     [
+      "laras",
+      "Jaringan pencuri data itu berhasil diputus, {n}. Warga Kota Lentera kini jauh lebih paham etika digital."
+     ],
+     [
+      "pipit",
+      "Hore! Mulai hari ini Kak {n} resmi jadi Kepala Detektif Kota Lentera!"
+     ],
+     [
+      "laras",
+      "Teknologi akan terus berubah, tapi integritas dan kewaspadaan kita yang menjaga kota ini tetap aman.",
+      "petir"
+     ]
+    ]
+   },
+   "endingBuruk": {
+    "set": "kantor",
+    "tokoh": [
+     "laras",
+     "pipit"
+    ],
+    "prop": null,
+    "dialog": [
+     [
+      "laras",
+      "Masih ada celah privasi yang terlewat, {n}. Data warga belum sepenuhnya aman."
+     ],
+     [
+      "pipit",
+      "Ayo kita ulangi penyelidikannya sampai tuntas!"
+     ]
+    ]
+   }
+  }
+ }
+}

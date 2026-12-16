@@ -185,8 +185,7 @@ input{width:100%;font:inherit;font-family:var(--mesin);background:#fffdf3;color:
 @keyframes coret{from{transform:scale(1.04) rotate(2deg)}}
 .bg.sorot-k{animation:sorotK 1s ease-in-out infinite;box-shadow:0 0 0 3px var(--kuning),0 0 20px 5px rgba(255,200,61,.9);border-style:solid}
 @keyframes sorotK{50%{box-shadow:0 0 0 3px var(--kuning),0 0 6px 1px rgba(255,200,61,.6)}}
-.t-chat .bg{background:#fff;border:2px solid var(--tinta);border-radius:16px 16px 16px 3px;max-width:92%;box-shadow:2px 2px 0 var(--tinta)}
-.t-chat .bg:nth-of-type(even){margin-left:auto;background:#d8f5c8;border-radius:16px 16px 3px 16px}
+.t-chat .bg{background:#fff;border:2px solid var(--tinta);border-radius:16px 16px 16px 3px;width:fit-content;max-width:92%;text-align:left;box-shadow:2px 2px 0 var(--tinta)}
 .t-email .bg{border:0;border-left:5px solid var(--biru);background:rgba(255,255,255,.65);border-radius:2px}
 .t-email .bg:first-of-type{font-weight:700}
 .t-berita{font-family:Georgia,serif;background-color:#e9e4d3}
@@ -414,7 +413,7 @@ const PROP = {
 
 // VARIABEL DAN PENYIMPANANNYA
 const layar = document.getElementById("layar");
-let lv, nomor, skor, ditandai, dibantu, kacaSisa, kacaKasus, catatan, jawabanPemain, jejak, pilihKes;
+let lv, nomor, skor, ditandai, dibantu, kacaSisa, kacaKasus, catatan, jawabanPemain, jejak, pilihKes, skorKasus = [], sudahKirim = false;
 let namaPemain = "Detektif";
 try { namaPemain = localStorage.getItem("lentera_nama") || "Detektif"; } catch (e) {}
 const kurangGerak = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -523,7 +522,7 @@ function buatLatar() {
       s += `<rect x="${x + 6 + c * 14}" y="${210 - h + r * 18}" width="6" height="8" fill="#ffd66b" opacity=".85"${(r + c + i) % 4 === 0 ? ` class="kl" style="animation-delay:${(r * .7 + c * .3).toFixed(1)}s"` : ""}/>`;
     }
   });
- s += `</svg>`;
+  s += `</svg>`;
   l.insertAdjacentHTML("beforeend", s);
   for (let i = 0; i < 36; i++) l.insertAdjacentHTML("beforeend", `<i class="bintang" style="left:${Math.random() * 100}%;top:${Math.random() * 38}%;animation-delay:${(Math.random() * 3).toFixed(1)}s"></i>`);
   [[12, 50], [28, 70], [20, 95]].forEach(([top, dur], i) => l.insertAdjacentHTML("beforeend", `<i class="awan" style="top:${top}%;width:${100 + i * 30}px;animation-duration:${dur}s;animation-delay:-${i * 22}s"></i>`));
@@ -597,9 +596,10 @@ function layarJudul() {
       <label for="nama">Nama detektif:</label>
       <input id="nama" maxlength="16" autocomplete="off" placeholder="Nama panggilanmu" value="${namaPemain === "Detektif" ? "" : esc(namaPemain)}" onkeydown="if(event.key==='Enter')simpanNama()">
       <button class="btn" onclick="simpanNama()">BUKA BERKAS KASUS</button>
+      ${LAPOR.url ? `<p style="font-size:13px;color:#5a4d33;margin:4px 0 0">Skormu dikirim secara anonim (namamu hanya jadi huruf pertama + ****) agar pembuat game tahu kasus mana yang mudah dan berapa skor para pemain.</p>` : ""}
     </div>
-    <p class="redup tengah">Tanpa login. Nama dan skor hanya tersimpan di perangkatmu. Semua kejadian di game ini karangan.</p>`);
-}
+      <p class="redup tengah">${LAPOR.url ? "Tanpa login. Nama lengkapmu tidak pernah dikirim." : "Tanpa login. Nama dan skor hanya tersimpan di perangkatmu."} Semua kejadian di game ini karangan.</p>`);
+  }
 function simpanNama() {
   namaPemain = (document.getElementById("nama").value || "").trim().slice(0, 16) || "Detektif";
   try { localStorage.setItem("lentera_nama", namaPemain); } catch (e) {}
@@ -639,12 +639,18 @@ function layarCara() {
       <p class="redup" style="color:#5a4d33">Kaca pembesar bisa menyorot satu bagian janggal, tapi jumlahnya terbatas dan mengurangi poin petunjuk.</p>
     </div>
     <div class="berkas"><h3>Apa bedanya?</h3>${istilahHTML()}</div>
+      <div class="berkas"><h3>Cara poin dihitung</h3><ul class="istilah">
+      <li><b>Vonis tepat</b>: +10. Kalau vonis meleset, poin kasus itu 0.</li>
+      <li><b>Petunjuk</b>: +2 tiap bagian janggal yang kamu tandai dengan benar, −1 tiap tandaan yang salah, −1 tiap memakai kaca pembesar.</li>
+      <li><b>Tindakan aman</b>: sampai +5 (tidak memberi data atau uang, atau menahan pesan yang belum jelas).</li>
+      <li><b>Bonus akhir</b>: +10 untuk kesimpulan tepat dan +10 untuk laporan tepat.</li>
+      <li>Petunjuk dan tindakan hanya dihitung kalau vonismu tepat.</li></ul></div>
     <button class="btn" onclick="layarMenu()">MENGERTI</button>`);
 }
 
 // ALUR LEVEL
 function mulaiLevel(k) {
-  lv = k; nomor = 0; skor = 0; jejak = []; kacaSisa = CERITA[k].kaca;
+  lv = k; nomor = 0; skor = 0; jejak = []; skorKasus = []; sudahKirim = false; kacaSisa = CERITA[k].kaca;
   catatan = { benar: 0, terlewat: 0, salahSebar: 0, bocor: 0, ragu: 0, kes: 0, lapor: 0, kaca: 0 };
   const L = CERITA[k], no = URUTAN.indexOf(k) + 1;
   const panjang = L.judul.length * 13.5 > 232; // perkiraan lebar teks vs lebar papan
@@ -736,7 +742,6 @@ function putuskan(aksi) {
   const L = CERITA[lv], k = L.kasus[nomor], tepat = jawabanPemain === k.jawaban;
   let pN = 0, pP = 0, pA = 0, lewat = 0;
   if (tepat) { pN = 10; catatan.benar++; if (k.jawaban === "Belum Bisa Dipastikan") catatan.ragu++; }
-  else if (jawabanPemain === "Belum Bisa Dipastikan") pN = 3;
   const ulasan = k.bagian.map((b, i) => {
     const d = ditandai.includes(i);
     if (b[1] && d) { pP += 2; return ["ok", "Tepat kamu tandai", b]; }
@@ -763,8 +768,9 @@ function putuskan(aksi) {
     if (k.jawaban === "Asli" && !k.pribadi) { pA = 2; dampak = "Hati-hati itu bagus. Setelah dicek, info ini aman dibagikan."; }
     else { pA = 5; dampak = "Kamu mencegah penyebaran yang tidak perlu."; }
   }
+  if (!tepat) { pP = 0; pA = 0; } // vonis meleset: petunjuk dan tindakan tidak dihitung
   const total = pN + pP + pA;
-  skor += total; jejak.push({ judul: k.jenis, teks: k.jejak });
+  skor += total; skorKasus[nomor] = total; jejak.push({ judul: k.jenis, teks: k.jejak });
   const terakhir = nomor === L.kasus.length - 1;
   const bar = (l, v) => `<div class="baris"><span>${l}</span><b>+${v}</b></div>`;
   const ikon = { ok: "✓", lewat: "!", salah: "✕", aman: "•" };
@@ -773,6 +779,7 @@ function putuskan(aksi) {
     <h2>Jawabannya: ${k.jawaban}</h2>
     ${tepat ? "" : `<p class="redup">Vonismu tadi: ${jawabanPemain}</p>`}
     <div class="skor">+<span id="pt">0</span> poin</div>
+        ${tepat ? "" : `<p class="redup">Vonis meleset, jadi petunjuk dan tindakan tidak dihitung. Tapi penjelasan di bawah tetap bisa kamu pelajari.</p>`}
     <details class="berkas"><summary>Rincian poin</summary>${bar("Vonis", pN)}${bar("Petunjuk", pP)}${bar("Tindakan", pA)}</details>
     <div class="berkas"><h3>Alasan</h3><p>${k.alasan}</p><h3>Cara mengeceknya</h3><p>${k.verifikasi}</p></div>
     <div class="berkas"><h3>Petunjuk di pesan</h3>
@@ -862,6 +869,7 @@ const ETIKA = {
 };
 function layarRingkasan() {
   const L = CERITA[lv], total = L.kasus.length, baik = layarEnding.baik;
+  kirimSkorLevel();
   const d = baca();
   d.terbaik[lv] = Math.max(d.terbaik[lv] || 0, skor);
   const baru = [];
@@ -982,8 +990,23 @@ function konfeti(n = 90) {
 }
 
 /* ---------- Laporan kesalahan kasus (Supabase). Kosongkan url untuk mematikan fitur ---------- */
-const LAPOR = { url: "https://wfbjoebthwitxxyxgscv.supabase.co", kunci: "sb_publishable_vw_fjV1OiCHeB_7fsjwOEA_HSpvgTpk" }; 
+const LAPOR = { url: "https://wfbjoebthwitxxyxgscv.supabase.co", kunci: "sb_publishable_vw_fjV1OiCHeB_7fsjwOEA_HSpvgTpk" }; // url contoh: "https://abcdxyz.supabase.co", kunci = anon public key (diawali eyJ) atau publishable key (diawali sb_publishable_)
 const JENIS_LAPOR = [["jawaban_salah", "Jawaban kasus ini salah"], ["penjelasan_keliru", "Penjelasan kurang tepat"], ["tidak_netral", "Isinya menyinggung atau tidak netral"], ["lainnya", "Masalah lain"]];
+function hdrSupabase() { return Object.assign({ "Content-Type": "application/json", apikey: LAPOR.kunci, Prefer: "return=minimal" }, LAPOR.kunci.startsWith("eyJ") ? { Authorization: "Bearer " + LAPOR.kunci } : {}); }
+// Nama disamarkan di sisi pemain: hanya huruf pertama, sisanya bintang. Nama asli tidak pernah dikirim.
+function samarkan(n) { const t = Array.from((n || "").trim()); return (t[0] || "D").toUpperCase() + "****"; }
+async function kirimSkorLevel() {
+    if (!LAPOR.url || sudahKirim || ["localhost", "127.0.0.1"].includes(location.hostname)) return;
+  sudahKirim = true;
+  const jml = CERITA[lv].kasus.length;
+  try {
+    const r = await fetch(LAPOR.url + "/rest/v1/skor_level", {
+      method: "POST", headers: hdrSupabase(),
+      body: JSON.stringify({ nama_samar: samarkan(namaPemain), level: lv, skor, vonis_tepat: catatan.benar, jumlah_kasus: jml, skor_kasus: Array.from({ length: jml }, (_, i) => skorKasus[i] || 0) })
+    });
+    if (r.ok) toast("Skor terkirim dengan nama samaran " + samarkan(namaPemain));
+  } catch (e) {}
+}
 function tombolLapor() { return LAPOR.url ? '<button class="btn abu" onclick="bukaLapor()">Ada yang keliru? Laporkan kasus ini</button>' : ""; }
 function bukaLapor() {
   if (document.getElementById("modal")) return;
@@ -1009,7 +1032,7 @@ function bukaLapor() {
     try {
       const r = await fetch(LAPOR.url + "/rest/v1/laporan_kasus", {
         method: "POST",
-        headers: Object.assign({ "Content-Type": "application/json", apikey: LAPOR.kunci, Prefer: "return=minimal" }, LAPOR.kunci.startsWith("eyJ") ? { Authorization: "Bearer " + LAPOR.kunci } : {}),
+        headers: hdrSupabase(),
         body: JSON.stringify({ kasus_id: id, level: lv, jenis: document.getElementById("jns").value, catatan: document.getElementById("cat").value.trim().slice(0, 300) || null })
       });
       if (!r.ok) throw new Error("HTTP " + r.status);
